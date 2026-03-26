@@ -1,0 +1,2922 @@
+<!-- Design System -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>INVESTARA | Economic Leakage Analyzer</title>
+<!-- Google Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "outline": "#757682",
+              "surface-container-high": "#e6e8ea",
+              "primary-fixed-dim": "#b3c5ff",
+              "surface": "#f7f9fb",
+              "on-primary-fixed": "#00174a",
+              "surface-dim": "#d8dadc",
+              "surface-variant": "#e0e3e5",
+              "inverse-primary": "#b3c5ff",
+              "outline-variant": "#c5c6d2",
+              "on-background": "#191c1e",
+              "secondary-fixed": "#dce1ff",
+              "surface-container-low": "#f2f4f6",
+              "tertiary-container": "#002e2a",
+              "on-secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "secondary-container": "#8fa7fe",
+              "on-primary-container": "#758dd5",
+              "surface-container-highest": "#e0e3e5",
+              "on-tertiary-fixed": "#00201d",
+              "surface-bright": "#f7f9fb",
+              "on-tertiary-fixed-variant": "#005049",
+              "tertiary-fixed": "#57fae9",
+              "on-surface": "#191c1e",
+              "primary": "#00113a",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#00164e",
+              "background": "#f7f9fb",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed-variant": "#2a4386",
+              "on-surface-variant": "#444650",
+              "inverse-on-surface": "#eff1f3",
+              "on-error": "#ffffff",
+              "primary-fixed": "#dbe1ff",
+              "secondary": "#4059aa",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#2addcd",
+              "on-tertiary-container": "#00a194",
+              "on-secondary-container": "#1d3989",
+              "tertiary": "#001715",
+              "on-error-container": "#93000a",
+              "on-secondary-fixed-variant": "#264191",
+              "surface-tint": "#435b9f",
+              "primary-container": "#002366",
+              "surface-container": "#eceef0",
+              "secondary-fixed-dim": "#b6c4ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .sankey-node {
+            transition: all 0.3s ease;
+        }
+        .sankey-node:hover {
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center h-16 px-8 w-full">
+<div class="text-2xl font-black tracking-tighter text-blue-900 dark:text-white font-headline">INVESTARA</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-manrope font-bold tracking-tight text-sm text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-slate-200 transition-colors" href="#">Dashboard</a>
+<a class="font-manrope font-bold tracking-tight text-sm text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-slate-200 transition-colors" href="#">Marketplace</a>
+<a class="font-manrope font-bold tracking-tight text-sm text-blue-900 dark:text-teal-400 border-b-2 border-teal-500 pb-1" href="#">Insights</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-500">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-surface-container">
+<img alt="User Profile Avatar" data-alt="professional portrait of a financial analyst in a modern office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCylKSilFxjVMJ66j8hSdRSyKkAcx6ZWHNwB6-qAHpdUDcSjMVOzKffIFYG8isvFPk55Slmmv4D1mjU7bE0PtE3mmW07okX8Eff8h3PNSDLfVlARwI2pc2bl077bEswom2248D-OcD8ggtmYmg0NjrgmOsOxVvx4HIceizttOanNELPaQrSM3FqTIUAnYgn4okxAe_IDOSQzHpgXDwYF33zvOftY7Zze6YTnELca7hroN5Fewk3unYQyxMuEP1PKVrrTdzTxyGNMOo"/>
+</div>
+</div>
+</div>
+<div class="bg-slate-100/50 dark:bg-slate-800/50 h-[1px]"></div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 border-r border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-2xl flex flex-col h-screen pt-20 pb-6 shadow-xl dark:shadow-none hidden lg:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div>
+<div class="font-manrope font-extrabold text-blue-900 dark:text-white text-lg tracking-tight">INVESTARA</div>
+<div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Intelligence Layer</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all hover:translate-x-1 duration-200 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all hover:translate-x-1 duration-200 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">auto_awesome</span> AI Recommendations
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all hover:translate-x-1 duration-200 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">explore</span> Marketplace
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all hover:translate-x-1 duration-200 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">handshake</span> Smart Match
+            </a>
+<a class="flex items-center gap-3 bg-slate-100 dark:bg-slate-900 text-blue-900 dark:text-teal-400 border-l-4 border-teal-500 px-4 py-3 rounded-r-xl font-bold font-inter text-sm" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span> Leakage Analyzer
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all hover:translate-x-1 duration-200 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">location_city</span> Regional Profiles
+            </a>
+</nav>
+<div class="px-4 mt-auto pt-6 border-t border-slate-100 dark:border-slate-800">
+<button class="w-full bg-primary text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 mb-6 hover:shadow-lg transition-shadow active:opacity-80">
+<span class="material-symbols-outlined">add</span> New Analysis
+            </button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined">help</span> Support
+                </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined">logout</span> Logout
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-24 px-8 pb-12">
+<!-- Header Section: Asymmetric Editorial Layout -->
+<header class="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
+<div class="max-w-2xl">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Live Intelligence</span>
+<span class="text-on-surface-variant text-sm font-label">Region: South-East Industrial Corridor</span>
+</div>
+<h1 class="font-headline text-5xl font-extrabold text-primary tracking-tight leading-none mb-6">
+                    Economic Leakage <br/> <span class="text-secondary">Analyzer</span>
+</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-xl">
+                    Our AI models have identified <span class="font-bold text-primary">$2.4B</span> in annual capital outflows. These represent untapped internal investment opportunities for local value-chain integration.
+                </p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col gap-4 min-w-[300px]">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant text-xs font-bold uppercase tracking-wider">Total Leakage Rate</span>
+<span class="text-error font-bold text-sm">+4.2% YoY</span>
+</div>
+<div class="text-4xl font-headline font-black text-primary">34.8%</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[34.8%]"></div>
+</div>
+<p class="text-[11px] text-on-surface-variant">Relative to 15% regional benchmark goal.</p>
+</div>
+</header>
+<!-- Bento Grid Analysis -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Flow Chart / Sankey Visualization (Primary) -->
+<section class="col-span-12 xl:col-span-8 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/15 relative overflow-hidden group">
+<div class="flex justify-between items-start mb-12">
+<div>
+<h3 class="font-headline text-xl font-bold text-primary mb-1">Capital Flow Architecture</h3>
+<p class="text-on-surface-variant text-sm">Visualizing the transition from regional revenue to external leakage points.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-low rounded-lg text-xs font-bold text-primary hover:bg-surface-container-high transition-colors">Export SVG</button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-xs font-bold hover:shadow-lg transition-all">Deep Dive</button>
+</div>
+</div>
+<!-- Abstract Sankey Representation -->
+<div class="h-[400px] w-full flex items-center justify-between relative px-4">
+<!-- Inflow -->
+<div class="z-10 flex flex-col gap-4">
+<div class="w-48 p-4 bg-primary text-white rounded-lg shadow-lg sankey-node">
+<div class="text-[10px] opacity-70 uppercase font-bold mb-1">Total Inflow</div>
+<div class="text-xl font-headline font-bold">$6.8B</div>
+</div>
+</div>
+<!-- Flow Lines (Abstract Visual) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" preserveaspectratio="none">
+<path d="M 200 150 C 400 150, 400 100, 600 100" fill="none" stroke="url(#grad1)" stroke-width="60"></path>
+<path d="M 200 150 C 400 150, 400 250, 600 300" fill="none" stroke="url(#grad2)" stroke-width="40"></path>
+<path d="M 200 150 C 400 150, 400 350, 600 450" fill="none" stroke="url(#grad2)" stroke-width="20"></path>
+<defs>
+<lineargradient id="grad1" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color: #00113a; stop-opacity: 1"></stop>
+<stop offset="100%" style="stop-color: #4059aa; stop-opacity: 1"></stop>
+</lineargradient>
+<lineargradient id="grad2" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color: #00113a; stop-opacity: 1"></stop>
+<stop offset="100%" style="stop-color: #ba1a1a; stop-opacity: 1"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Distribution -->
+<div class="z-10 flex flex-col gap-12 text-right">
+<div class="w-48 p-4 bg-secondary text-white rounded-lg shadow-md sankey-node">
+<div class="text-[10px] opacity-70 uppercase font-bold mb-1">Local Retention</div>
+<div class="text-xl font-headline font-bold">$4.4B</div>
+</div>
+<div class="w-48 p-4 bg-surface-container-high border border-error/20 text-error rounded-lg shadow-sm sankey-node">
+<div class="text-[10px] opacity-70 uppercase font-bold mb-1">External Leakage</div>
+<div class="text-xl font-headline font-bold">$2.4B</div>
+</div>
+</div>
+</div>
+<!-- Overlay Insight -->
+<div class="absolute bottom-6 left-6 right-6 p-4 glass-panel rounded-xl border border-white/40 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<div>
+<div class="text-sm font-bold text-primary">Primary Leakage Vector</div>
+<div class="text-xs text-on-surface-variant">Processing &amp; Refinement (Manufacturing Sector)</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-sm font-black text-primary">62% of total leakage</div>
+</div>
+</div>
+</section>
+<!-- Comparison Tool (Sidebar/Bento) -->
+<section class="col-span-12 xl:col-span-4 space-y-6">
+<div class="bg-primary-container p-8 rounded-xl text-white relative overflow-hidden h-full flex flex-col justify-between">
+<div class="relative z-10">
+<h3 class="font-headline text-xl font-bold mb-4">Reduction Target 2025</h3>
+<p class="text-on-primary-container text-sm mb-8">Bridging the gap between current leakage and sustainable regional circularity.</p>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-xs font-bold uppercase mb-2 opacity-60">Current</div>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-black">34.8%</span>
+<span class="text-sm pb-1 opacity-60">of total GDP</span>
+</div>
+</div>
+<div class="flex items-center justify-center py-2">
+<span class="material-symbols-outlined text-tertiary-fixed text-4xl">keyboard_double_arrow_down</span>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold uppercase mb-2 text-tertiary-fixed">Target Goal</div>
+<div class="flex items-end gap-2">
+<span class="text-5xl font-black text-tertiary-fixed">15.0%</span>
+<span class="text-sm pb-1 text-tertiary-fixed/60">by Q4 2025</span>
+</div>
+</div>
+</div>
+</div>
+<button class="relative z-10 mt-12 w-full bg-tertiary-fixed text-on-tertiary-fixed font-bold py-4 rounded-xl active:scale-95 transition-all">
+                        Adjust Simulation
+                    </button>
+<!-- Abstract Background Graphic -->
+<div class="absolute -bottom-10 -right-10 w-48 h-48 bg-tertiary-fixed/10 rounded-full blur-3xl"></div>
+</div>
+</section>
+<!-- Insights List: Leakage Points -->
+<section class="col-span-12 md:col-span-6 bg-surface-container-low p-8 rounded-xl border border-outline-variant/15">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline text-xl font-bold text-primary">Identified Leakage Points</h3>
+<span class="text-on-surface-variant text-xs font-medium">Ranked by impact</span>
+</div>
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex gap-4 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 shrink-0 bg-red-50 text-error rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">agriculture</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-primary text-sm">Agri-Raw Materials</h4>
+<span class="text-xs font-black text-error">-$840M</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Raw produce is exported for processing and re-imported as finished consumer goods.</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex gap-4 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 shrink-0 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">settings_input_component</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-primary text-sm">Industrial Components</h4>
+<span class="text-xs font-black text-orange-600">-$620M</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Secondary manufacturing Tier-2 suppliers are entirely located outside the 200mi radius.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex gap-4 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 shrink-0 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-primary text-sm">Professional Services</h4>
+<span class="text-xs font-black text-blue-600">-$310M</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Legal and specialized engineering consulting is outsourced to national hubs.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Actionable Recommendations: AI Suggested Investments -->
+<section class="col-span-12 md:col-span-6 bg-surface-container-low p-8 rounded-xl border border-outline-variant/15">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="font-headline text-xl font-bold text-primary">Strategic Capture Matrix</h3>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Recommendation Card 1 -->
+<div class="bg-white p-6 rounded-xl border-l-4 border-tertiary-fixed shadow-sm group hover:-translate-y-1 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-primary text-base">Regional Processing Hub A-1</h4>
+<span class="text-[10px] text-on-tertiary-container font-black uppercase tracking-widest bg-tertiary-fixed/20 px-2 py-0.5 rounded">High Probability</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<div class="text-[10px] text-on-surface-variant uppercase font-bold">Est. Investment</div>
+<div class="text-lg font-headline font-black text-primary">$120M</div>
+</div>
+<div>
+<div class="text-[10px] text-on-surface-variant uppercase font-bold">Leakage Capture</div>
+<div class="text-lg font-headline font-black text-tertiary-fixed-dim">+$450M/yr</div>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant mb-4">Invest in local bio-refinery facilities to process raw agricultural output before export.</p>
+<button class="text-xs font-bold text-primary flex items-center gap-1 hover:underline">View Prospectus <span class="material-symbols-outlined text-sm">open_in_new</span></button>
+</div>
+<!-- Recommendation Card 2 -->
+<div class="bg-white p-6 rounded-xl border-l-4 border-secondary shadow-sm group hover:-translate-y-1 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-primary text-base">Ancillary Component Network</h4>
+<span class="text-[10px] text-secondary font-black uppercase tracking-widest bg-secondary-fixed/20 px-2 py-0.5 rounded">Medium Term</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<div class="text-[10px] text-on-surface-variant uppercase font-bold">Est. Investment</div>
+<div class="text-lg font-headline font-black text-primary">$45M</div>
+</div>
+<div>
+<div class="text-[10px] text-on-surface-variant uppercase font-bold">Leakage Capture</div>
+<div class="text-lg font-headline font-black text-tertiary-fixed-dim">+$180M/yr</div>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant mb-4">Seed funding for 3D printing and precision casting labs to supply local heavy industry.</p>
+<button class="text-xs font-bold text-primary flex items-center gap-1 hover:underline">View Prospectus <span class="material-symbols-outlined text-sm">open_in_new</span></button>
+</div>
+</div>
+</section>
+</div>
+<!-- Regional Profiles Summary: Asymmetric Bottom Section -->
+<section class="mt-12 grid grid-cols-12 gap-8 items-center">
+<div class="col-span-12 lg:col-span-5 h-[300px] rounded-2xl overflow-hidden relative shadow-2xl">
+<img alt="Sustainable Hub" class="w-full h-full object-cover" data-alt="clean cinematic wide shot of a modern sustainable industrial complex integrated with greenery and smart tech architecture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFF92MDvlkHHPc_OPQOC5_MJbMJaD_Li3xxYvPzRAj9_IRXvU74reltyRwFKtEF7mexfHlA3Sa9m4d00ZBQITViYtclHJiSFX0tBbUKP42GQqvHy-eJRWE8_GiE15eoC9AzvzzwoCrJg0KFoSxoKW9Ikxt0Ox_uMxXyjnDwajMWTI-3ng1-8TXU_JHm9Dz3QU10D8SGAtHy_R3tpsDYun4fA3QK36xPjFXu1y2kMgLs3WKd3oGjiXtWsBr_q0Qu2EFuAD4nEsaOCk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end p-8">
+<div class="text-white">
+<div class="text-xs font-bold uppercase tracking-widest mb-2 text-tertiary-fixed">Case Study</div>
+<h4 class="text-2xl font-headline font-extrabold leading-tight">North Valley Integrated <br/> Circular Economy Hub</h4>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-7">
+<h3 class="font-headline text-3xl font-extrabold text-primary mb-6">Regional Benchmarking</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="bg-surface-container p-6 rounded-xl">
+<div class="text-[10px] text-on-surface-variant font-black uppercase mb-2">Internal Multiplier</div>
+<div class="text-3xl font-black text-primary">1.84x</div>
+<p class="text-[10px] mt-2 text-on-surface-variant">Top 10% nationally</p>
+</div>
+<div class="bg-surface-container p-6 rounded-xl">
+<div class="text-[10px] text-on-surface-variant font-black uppercase mb-2">Job Leakage</div>
+<div class="text-3xl font-black text-error">12.4k</div>
+<p class="text-[10px] mt-2 text-on-surface-variant">Potential new roles</p>
+</div>
+<div class="bg-surface-container p-6 rounded-xl">
+<div class="text-[10px] text-on-surface-variant font-black uppercase mb-2">Circular Score</div>
+<div class="text-3xl font-black text-tertiary-fixed-dim">B+</div>
+<p class="text-[10px] mt-2 text-on-surface-variant">Improving from C-</p>
+</div>
+</div>
+<div class="mt-8">
+<button class="group flex items-center gap-4 text-primary font-bold">
+                        Download Comprehensive Regional Profile (PDF)
+                        <span class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center group-hover:translate-x-2 transition-transform">
+<span class="material-symbols-outlined">download</span>
+</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Contextual FAB - Trigger AI Re-Analysis -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">refresh</span>
+</button>
+</body></html>
+
+<!-- Leakage Analyzer -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>INVESTARA - Madura Regional Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-container": "#002366",
+                        "on-secondary-fixed-variant": "#264191",
+                        "on-surface-variant": "#444650",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-fixed": "#00201d",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#00174a",
+                        "surface-bright": "#f7f9fb",
+                        "outline": "#757682",
+                        "tertiary": "#001715",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-fixed-variant": "#2a4386",
+                        "background": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#8fa7fe",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed-dim": "#2addcd",
+                        "primary": "#00113a",
+                        "on-secondary-container": "#1d3989",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary": "#4059aa",
+                        "tertiary-container": "#002e2a",
+                        "on-secondary-fixed": "#00164e",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-tint": "#435b9f",
+                        "outline-variant": "#c5c6d2",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "inverse-primary": "#b3c5ff",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed": "#dce1ff",
+                        "tertiary-fixed": "#57fae9",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-surface": "#191c1e",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#758dd5",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-container": "#00a194"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #00113a 0%, #002366 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #00113a 0%, #002366 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation Rail -->
+<aside class="w-20 glass-nav border-r border-outline-variant/15 flex flex-col items-center py-8 gap-10 sticky top-0 h-screen z-50">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<nav class="flex flex-col gap-6">
+<div class="p-2 text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="House"><span class="material-symbols-outlined">house</span></div>
+<div class="p-2 text-primary border-l-4 border-tertiary-fixed" data-icon="MapTrifold" data-weight="fill"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">map</span></div>
+<div class="p-2 text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="Buildings"><span class="material-symbols-outlined">architecture</span></div>
+<div class="p-2 text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="List"><span class="material-symbols-outlined">list</span></div>
+<div class="p-2 text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="Gear"><span class="material-symbols-outlined">search_gear</span></div>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto">
+<!-- Hero Header -->
+<section class="relative h-[600px] w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Stunning panoramic aerial shot of Madura coastline at sunrise with traditional fishing boats and deep blue sea reflecting golden sunlight" style="background-image: linear-gradient(180deg, rgba(0, 17, 58, 0.4) 0%, rgba(0, 17, 58, 0.9) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuAWWeY6cKr_6nykhpvt4sfbI4bhSnvafZback2hHyGgC_YNu52AjpHalVsrhNGnYvblLLc_o_POrTFbaQIV2-KymLRVpBGc3_rVOalS3BQzs9i5uR7o4QwGP7bgxWwDXfLLocbqvqiq-hUg-jYDhmXvHggLJrhwv5-ZCp8Ltt-f-t3tYZMQX7jLI60UBhVfkqLD9L92PVzQ5XKJonGS74EPFxyEG33ulODokJW34q01wr7BIqxZAgmCnFPkzjY1PD1OsB7Gnk543Ec');"></div>
+<div class="relative h-full container mx-auto px-12 flex flex-col justify-end pb-16">
+<div class="flex justify-between items-end">
+<div class="max-w-2xl">
+<span class="text-tertiary-fixed font-bold tracking-widest uppercase text-sm mb-4 block">Regional Spotlight</span>
+<h1 class="font-headline text-white text-[84px] font-extrabold leading-[0.9] tracking-tighter mb-6">Madura <br/><span class="text-secondary-fixed">Island.</span></h1>
+<p class="text-on-secondary-fixed text-lg max-w-lg leading-relaxed">A strategic gateway to East Java’s maritime economy, offering untapped potential in salt production, tourism, and energy infrastructure.</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-lowest/10 backdrop-blur-xl p-8 rounded-xl border border-white/10 flex flex-col gap-1">
+<span class="text-secondary-fixed text-xs font-bold uppercase tracking-widest">Total Area</span>
+<span class="text-white text-3xl font-headline font-bold">5,250 km²</span>
+</div>
+<div class="bg-surface-container-lowest/10 backdrop-blur-xl p-8 rounded-xl border border-white/10 flex flex-col gap-1">
+<span class="text-secondary-fixed text-xs font-bold uppercase tracking-widest">GDP Growth</span>
+<span class="text-tertiary-fixed text-3xl font-headline font-bold">+5.2%</span>
+</div>
+<div class="bg-surface-container-lowest/10 backdrop-blur-xl p-8 rounded-xl border border-white/10 flex flex-col gap-1">
+<span class="text-secondary-fixed text-xs font-bold uppercase tracking-widest">Population</span>
+<span class="text-white text-3xl font-headline font-bold">4.01M</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sector Potential Section -->
+<section class="py-24 container mx-auto px-12">
+<div class="flex items-center justify-between mb-16">
+<div>
+<h2 class="font-headline text-4xl font-extrabold text-primary mb-2">Sector Potential</h2>
+<p class="text-on-surface-variant">Annual production and market value projections by industry.</p>
+</div>
+<div class="flex items-center gap-2 bg-tertiary-fixed/10 px-4 py-2 rounded-full border border-tertiary-fixed/20">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-sm">magic_button</span>
+<span class="text-on-tertiary-fixed-variant text-xs font-bold uppercase">AI Insights Active</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Salt Production Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/15 flex flex-col gap-8 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-secondary-fixed/30 rounded-lg text-secondary" data-icon="Water"><span class="material-symbols-outlined">water</span></div>
+<span class="text-tertiary-fixed-variant font-bold text-xs">+12.4% YoY</span>
+</div>
+<div>
+<h3 class="font-headline text-xl font-bold mb-4">Salt &amp; Marine</h3>
+<div class="space-y-4">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-xs font-semibold text-on-surface-variant">
+<span>CURRENT OUTPUT</span>
+<span>1.2M TONS</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full primary-gradient" style="width: 65%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-xs font-semibold text-on-surface-variant">
+<span>AI PROJECTED (2025)</span>
+<span>1.8M TONS</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim" style="width: 85%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tourism Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/15 flex flex-col gap-8 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-secondary-fixed/30 rounded-lg text-secondary" data-icon="Umbrella"><span class="material-symbols-outlined">umbrella</span></div>
+<span class="text-tertiary-fixed-variant font-bold text-xs">+8.7% YoY</span>
+</div>
+<div>
+<h3 class="font-headline text-xl font-bold mb-4">Eco-Tourism</h3>
+<div class="space-y-4">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-xs font-semibold text-on-surface-variant">
+<span>VISITOR COUNT</span>
+<span>450K</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full primary-gradient" style="width: 40%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-xs font-semibold text-on-surface-variant">
+<span>TARGET CAPACITY</span>
+<span>1.2M</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Agriculture Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/15 flex flex-col gap-8 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-secondary-fixed/30 rounded-lg text-secondary" data-icon="PottedPlant"><span class="material-symbols-outlined">potted_plant</span></div>
+<span class="text-tertiary-fixed-variant font-bold text-xs">+5.1% YoY</span>
+</div>
+<div>
+<h3 class="font-headline text-xl font-bold mb-4">Agriculture</h3>
+<div class="space-y-4">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-xs font-semibold text-on-surface-variant">
+<span>PROCESSED EXPORTS</span>
+<span>$120M</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full primary-gradient" style="width: 55%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-xs font-semibold text-on-surface-variant">
+<span>MARKET POTENTIAL</span>
+<span>$400M</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim" style="width: 90%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Infrastructure & Connectivity -->
+<section class="bg-surface-container-low py-24">
+<div class="container mx-auto px-12">
+<div class="flex flex-col lg:flex-row gap-16">
+<div class="lg:w-1/3">
+<h2 class="font-headline text-4xl font-extrabold text-primary mb-6">Infrastructure Readiness</h2>
+<p class="text-on-surface-variant leading-relaxed mb-8">Comprehensive assessment of critical utilities and logistics networks required for large-scale industrial operations.</p>
+<div class="flex flex-col gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center gap-6">
+<div class="text-4xl font-headline font-extrabold text-primary">84<span class="text-sm font-medium text-on-surface-variant ml-1">/100</span></div>
+<div class="text-sm font-bold text-on-surface uppercase tracking-widest">Aggregate Score</div>
+</div>
+</div>
+</div>
+<div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Transport -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10">
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="DirectionsBus">directions_bus</span>
+<h4 class="font-bold">Logistics &amp; Transport</h4>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Suramadu Bridge Access</span>
+<span class="material-symbols-outlined text-tertiary-fixed-variant" data-icon="CheckCircle" data-weight="fill">check_circle</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Port of Tanjung Bumi</span>
+<span class="material-symbols-outlined text-tertiary-fixed-variant" data-icon="CheckCircle" data-weight="fill">check_circle</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Regional Rail Network</span>
+<span class="text-xs font-bold text-secondary-container bg-primary py-1 px-2 rounded">PLANNING</span>
+</li>
+</ul>
+</div>
+<!-- Energy -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10">
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="Bolt">bolt</span>
+<h4 class="font-bold">Energy Grid</h4>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">150kV Substations</span>
+<span class="material-symbols-outlined text-tertiary-fixed-variant" data-icon="CheckCircle" data-weight="fill">check_circle</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Renewable Integration</span>
+<span class="material-symbols-outlined text-tertiary-fixed-variant" data-icon="CheckCircle" data-weight="fill">check_circle</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Natural Gas Pipeline</span>
+<span class="material-symbols-outlined text-tertiary-fixed-variant" data-icon="CheckCircle" data-weight="fill">check_circle</span>
+</li>
+</ul>
+</div>
+<!-- Digital -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10">
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="SignalCellularAlt">signal_cellular_alt</span>
+<h4 class="font-bold">Digital Connectivity</h4>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">4G/LTE Coverage (98%)</span>
+<span class="material-symbols-outlined text-tertiary-fixed-variant" data-icon="CheckCircle" data-weight="fill">check_circle</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Fiber Backbone (Tier 2)</span>
+<span class="material-symbols-outlined text-tertiary-fixed-variant" data-icon="CheckCircle" data-weight="fill">check_circle</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">5G Industrial Trial</span>
+<span class="text-xs font-bold text-secondary-container bg-primary py-1 px-2 rounded">IN PROGRESS</span>
+</li>
+</ul>
+</div>
+<!-- Water -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10">
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="Opacity">opacity</span>
+<h4 class="font-bold">Water Management</h4>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Industrial Desalination</span>
+<span class="material-symbols-outlined text-tertiary-fixed-variant" data-icon="CheckCircle" data-weight="fill">check_circle</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Reservoir Capacity</span>
+<span class="text-xs font-bold text-secondary-container bg-primary py-1 px-2 rounded">UPGRADING</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Waste Treatment Plant</span>
+<span class="material-symbols-outlined text-tertiary-fixed-variant" data-icon="CheckCircle" data-weight="fill">check_circle</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Incentives & Timeline -->
+<section class="py-24 container mx-auto px-12 grid grid-cols-1 lg:grid-cols-2 gap-20">
+<!-- Local Incentives -->
+<div>
+<h2 class="font-headline text-4xl font-extrabold text-primary mb-12">Local Incentives</h2>
+<div class="flex flex-col gap-4">
+<div class="p-6 bg-surface-container-lowest border-l-4 border-tertiary-fixed shadow-sm rounded-r-xl">
+<h5 class="font-bold text-lg mb-2">5-Year Tax Holiday</h5>
+<p class="text-on-surface-variant text-sm">Full corporate income tax exemption for projects with capital expenditure exceeding $50M in the manufacturing sector.</p>
+</div>
+<div class="p-6 bg-surface-container-lowest border-l-4 border-secondary shadow-sm rounded-r-xl">
+<h5 class="font-bold text-lg mb-2">Import Duty Exemption</h5>
+<p class="text-on-surface-variant text-sm">Zero import duties on capital machinery and raw materials for the first 2 years of operational setup.</p>
+</div>
+<div class="p-6 bg-surface-container-lowest border-l-4 border-primary shadow-sm rounded-r-xl">
+<h5 class="font-bold text-lg mb-2">Labor Training Subsidy</h5>
+<p class="text-on-surface-variant text-sm">Government co-funding for vocational training programs focused on maritime and high-tech agriculture.</p>
+</div>
+</div>
+</div>
+<!-- Investment History -->
+<div>
+<h2 class="font-headline text-4xl font-extrabold text-primary mb-12">Investment Timeline</h2>
+<div class="relative pl-8 border-l border-outline-variant">
+<div class="mb-12 relative">
+<div class="absolute -left-10 top-0 size-4 rounded-full bg-primary border-4 border-surface"></div>
+<span class="text-xs font-bold text-secondary uppercase tracking-widest mb-1 block">2023 - PRESENT</span>
+<h5 class="font-bold text-lg mb-2">North Coast Port Expansion</h5>
+<p class="text-on-surface-variant text-sm">$210M private-public partnership for deep-sea berthing capabilities.</p>
+</div>
+<div class="mb-12 relative opacity-70">
+<div class="absolute -left-10 top-0 size-4 rounded-full bg-outline-variant border-4 border-surface"></div>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1 block">2021 - 2022</span>
+<h5 class="font-bold text-lg mb-2">Solar Farm Phase 1</h5>
+<p class="text-on-surface-variant text-sm">Commissioning of the first 50MW solar array in Sumenep district.</p>
+</div>
+<div class="mb-0 relative opacity-50">
+<div class="absolute -left-10 top-0 size-4 rounded-full bg-outline-variant border-4 border-surface"></div>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1 block">2018 - 2020</span>
+<h5 class="font-bold text-lg mb-2">Industrial Zone A Inauguration</h5>
+<p class="text-on-surface-variant text-sm">Establishment of the primary manufacturing hub with direct Suramadu access.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer / CTA -->
+<footer class="bg-primary py-16">
+<div class="container mx-auto px-12 flex flex-col items-center text-center gap-8">
+<h2 class="font-headline text-3xl font-bold text-white">Ready to explore Madura's potential?</h2>
+<p class="text-on-primary-container max-w-xl">Download the full technical dossier and connect with our regional investment board for a personalized consultation.</p>
+<div class="flex gap-4">
+<button class="primary-gradient text-white px-8 py-4 rounded-xl font-bold flex items-center gap-2 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined" data-icon="Download">download</span>
+                            Download Profile (PDF)
+                        </button>
+<button class="bg-surface-container-lowest text-primary px-8 py-4 rounded-xl font-bold hover:bg-surface transition-colors">
+                            Contact Regional Lead
+                        </button>
+</div>
+<div class="pt-8 border-t border-white/10 w-full flex justify-between items-center text-on-primary-container text-xs">
+<span>© 2024 INVESTARA Regional Growth Portal</span>
+<div class="flex gap-6">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Data Transparency</a>
+<a class="hover:text-white transition-colors" href="#">Regional Stats API</a>
+</div>
+</div>
+</div>
+</footer>
+</main>
+</div>
+</body></html>
+
+<!-- Regional Profile -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>INVESTARA | AI Investment Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "outline": "#757682",
+              "surface-container-high": "#e6e8ea",
+              "primary-fixed-dim": "#b3c5ff",
+              "surface": "#f7f9fb",
+              "on-primary-fixed": "#00174a",
+              "surface-dim": "#d8dadc",
+              "surface-variant": "#e0e3e5",
+              "inverse-primary": "#b3c5ff",
+              "outline-variant": "#c5c6d2",
+              "on-background": "#191c1e",
+              "secondary-fixed": "#dce1ff",
+              "surface-container-low": "#f2f4f6",
+              "tertiary-container": "#002e2a",
+              "on-secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "secondary-container": "#8fa7fe",
+              "on-primary-container": "#758dd5",
+              "surface-container-highest": "#e0e3e5",
+              "on-tertiary-fixed": "#00201d",
+              "surface-bright": "#f7f9fb",
+              "on-tertiary-fixed-variant": "#005049",
+              "tertiary-fixed": "#57fae9",
+              "on-surface": "#191c1e",
+              "primary": "#00113a",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#00164e",
+              "background": "#f7f9fb",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed-variant": "#2a4386",
+              "on-surface-variant": "#444650",
+              "inverse-on-surface": "#eff1f3",
+              "on-error": "#ffffff",
+              "primary-fixed": "#dbe1ff",
+              "secondary": "#4059aa",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#2addcd",
+              "on-tertiary-container": "#00a194",
+              "on-secondary-container": "#1d3989",
+              "tertiary": "#001715",
+              "on-error-container": "#93000a",
+              "on-secondary-fixed-variant": "#264191",
+              "surface-tint": "#435b9f",
+              "primary-container": "#002366",
+              "surface-container": "#eceef0",
+              "secondary-fixed-dim": "#b6c4ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .glass-nav { backdrop-filter: blur(20px); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .text-gradient { background: linear-gradient(135deg, #00113a 0%, #002366 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .bg-primary-gradient { background: linear-gradient(135deg, #00113a 0%, #002366 100%); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none h-16 px-8 flex justify-between items-center w-full">
+<div class="text-2xl font-black tracking-tighter text-blue-900 dark:text-white font-manrope">INVESTARA</div>
+<nav class="hidden md:flex items-center gap-8 h-full">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-slate-200 transition-colors font-manrope font-bold tracking-tight text-sm" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-slate-200 transition-colors font-manrope font-bold tracking-tight text-sm" href="#">Marketplace</a>
+<a class="text-blue-900 dark:text-teal-400 border-b-2 border-teal-500 pb-1 font-manrope font-bold tracking-tight text-sm" href="#">Insights</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-500">settings</span>
+</button>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full object-cover ml-2" data-alt="Professional corporate headshot of a financial analyst in a modern office with soft bokeh lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuBYhN_0etXeH0il3G2r-w3gCHp6mqpXdHTyFQxtAUcjSz7g7A_APQaVXx6g3Ksh1kTLtYMz5EmGV7DHcvBzpDByh-CljXhhR8-V0bKtetZLcFQJvhPZJiFHOqicYT5qv9S_ptQGKSm3SlEew2wuVrXg-HPuLazheRdMp4TrtTzUGb9QM0XjC5hUYj12Qn1Cz_xRUZX_RgrpXY5slpVSbWBhjsVVJG4Y8dGn3bL-UrzC-0qQUg0lslibHmDyLj2jyxy-nym-slKEM"/>
+</div>
+</header>
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 border-r border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-2xl shadow-xl dark:shadow-none flex flex-col pt-20 pb-6">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-teal-500" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-manrope font-extrabold text-blue-900 dark:text-white text-lg">INVESTARA</span>
+</div>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Intelligence Layer</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all hover:translate-x-1 duration-200 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+            </a>
+<a class="flex items-center gap-3 bg-slate-100 dark:bg-slate-900 text-blue-900 dark:text-teal-400 border-l-4 border-teal-500 px-4 py-3 rounded-r-xl font-bold font-inter text-sm" href="#">
+<span class="material-symbols-outlined">auto_awesome</span> AI Recommendations
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all hover:translate-x-1 duration-200 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">explore</span> Marketplace
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all hover:translate-x-1 duration-200 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">handshake</span> Smart Match
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all hover:translate-x-1 duration-200 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span> Leakage Analyzer
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all hover:translate-x-1 duration-200 font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">location_city</span> Regional Profiles
+            </a>
+</nav>
+<div class="px-6 mt-auto space-y-4">
+<button class="w-full bg-primary-gradient text-white py-3 rounded-xl font-bold text-sm shadow-lg shadow-blue-900/20 active:opacity-80 transition-opacity">
+                New Analysis
+            </button>
+<div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 text-slate-400 hover:text-blue-900 py-2 text-sm" href="#">
+<span class="material-symbols-outlined text-lg">help</span> Support
+                </a>
+<a class="flex items-center gap-3 text-slate-400 hover:text-red-600 py-2 text-sm" href="#">
+<span class="material-symbols-outlined text-lg">logout</span> Logout
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-10 pb-12 min-h-screen bg-surface">
+<!-- Header Section -->
+<header class="mb-10 flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant text-[11px] font-bold tracking-widest uppercase mb-2">
+<span>Investara</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span>Insights</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-primary">AI Recommendation</span>
+</nav>
+<h1 class="text-5xl font-manrope font-extrabold tracking-tight text-primary">Strategic Asset Intelligence</h1>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-high text-on-surface px-6 py-3 rounded-xl font-bold text-sm transition-all hover:bg-surface-dim">
+                    Request Match
+                </button>
+<button class="bg-primary-gradient text-white px-8 py-3 rounded-xl font-bold text-sm shadow-xl shadow-primary/10 transition-all active:scale-95">
+                    View Details
+                </button>
+</div>
+</header>
+<!-- Main Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Detailed Opportunity Card (Primary Focus) -->
+<section class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-[0_12px_32px_rgba(25,28,30,0.06)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed font-bold text-xs px-3 py-1 rounded-full uppercase tracking-tighter">98.4 Match</div>
+</div>
+<div class="flex items-start gap-8">
+<div class="w-32 h-32 rounded-xl overflow-hidden shadow-md">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Modern geometric skyscraper facade with reflective blue glass and architectural shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArXz4gH5e3sGghsNNwwmZt5RRlaiBhRIZoCdLlp-D-WyAPfzOqGwnSTvF85iQnmhiu6pqvaLQXPMhIIdgWJtthkgttUboOVVx3Fc3XpbdaCBVE-Xic9LvZPpjnfLaoCQuhHkX4IZu8AuN7ynhwDvI-dy8xa4ke8HcRN-tl_bp1LV-G9S6jKia-WJ1olx5scNsDNnz72NG8V_wR152sTsyVWzqqQRZytm8H1K0Ayh4pN47LJJKxL7VtVtnSOQDwVKc97MG2SdPKk0U"/>
+</div>
+<div class="flex-1">
+<span class="text-on-tertiary-container font-bold text-xs uppercase tracking-widest mb-2 block">Premium Listing</span>
+<h2 class="text-3xl font-manrope font-extrabold text-primary mb-2">Sky-Ridge Tech Corridor</h2>
+<div class="flex gap-6 text-on-surface-variant text-sm font-medium">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">location_on</span> Singapore Central</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">category</span> Commercial Real Estate</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">attach_money</span> $42M - $58M</span>
+</div>
+</div>
+</div>
+<div class="mt-10 grid grid-cols-3 gap-8">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest mb-2">Confidence Score</p>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-manrope font-bold text-primary">High</span>
+<span class="text-tertiary-fixed-dim material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest mb-2">Holding Period</p>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-manrope font-bold text-primary">5.2</span>
+<span class="text-sm font-semibold text-on-surface-variant">Years</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest mb-2">Yield Projection</p>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-manrope font-bold text-on-tertiary-container">12.4%</span>
+<span class="text-tertiary-fixed-dim material-symbols-outlined text-sm">trending_up</span>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Insights Panel -->
+<section class="col-span-12 lg:col-span-4 bg-primary text-white rounded-xl p-8 relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[180px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-tertiary-fixed">bolt</span>
+<h3 class="font-manrope font-bold text-lg uppercase tracking-tight">AI Insights</h3>
+</div>
+<ul class="space-y-6">
+<li class="flex gap-4">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed mt-2 shrink-0"></span>
+<p class="text-sm font-light leading-relaxed text-primary-fixed">Strategic proximity to the upcoming North-East digital transformation hub increases valuation floor by 15%.</p>
+</li>
+<li class="flex gap-4">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed mt-2 shrink-0"></span>
+<p class="text-sm font-light leading-relaxed text-primary-fixed">Pattern matching indicates a supply shortage of Grade-A office spaces in this quadrant through 2026.</p>
+</li>
+<li class="flex gap-4">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed mt-2 shrink-0"></span>
+<p class="text-sm font-light leading-relaxed text-primary-fixed">Risk-adjusted return exceeds your portfolio's current average by 240 basis points.</p>
+</li>
+</ul>
+</div>
+</section>
+<!-- Analysis Section: Three-column layout -->
+<div class="col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- ROI Analysis (Bar Charts) -->
+<article class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/5">
+<h4 class="font-manrope font-bold text-primary mb-6 flex justify-between items-center">
+                        ROI Analysis
+                        <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Growth View</span>
+</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-xs font-semibold text-on-surface-variant">Base Case</span>
+<span class="text-xs font-bold text-primary">8.2%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[65%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-xs font-semibold text-on-surface-variant">Bull Case (AI Proj.)</span>
+<span class="text-xs font-bold text-on-tertiary-container">14.8%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-[92%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-xs font-semibold text-on-surface-variant">Market Average</span>
+<span class="text-xs font-bold text-primary">5.4%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant w-[45%] rounded-full"></div>
+</div>
+</div>
+</div>
+</article>
+<!-- Risk Analysis (Mock Radar Chart Area) -->
+<article class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/5 flex flex-col items-center">
+<h4 class="font-manrope font-bold text-primary mb-6 w-full text-left">Risk Matrix</h4>
+<div class="relative w-40 h-40 mb-4">
+<!-- Abstract SVG Radar Chart -->
+<svg class="w-full h-full transform -rotate-18" viewbox="0 0 100 100">
+<polygon fill="none" points="50,10 90,40 75,90 25,90 10,40" stroke="#e0e3e5" stroke-width="0.5"></polygon>
+<polygon fill="none" points="50,30 70,45 62,70 38,70 30,45" stroke="#e0e3e5" stroke-width="0.5"></polygon>
+<polygon fill="#57fae9" fill-opacity="0.2" points="50,20 80,42 68,85 45,75 25,48" stroke="#2addcd" stroke-width="2"></polygon>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-[10px] font-bold text-primary uppercase tracking-tighter">Balanced</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-x-8 gap-y-2 w-full mt-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">Liquidity</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">Volatility</span>
+</div>
+</div>
+</article>
+<!-- Market Sentiment (Sentiment Gauge) -->
+<article class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/5">
+<h4 class="font-manrope font-bold text-primary mb-6">Market Sentiment</h4>
+<div class="flex flex-col items-center">
+<div class="relative w-48 h-24 overflow-hidden mb-4">
+<!-- Gauge Arc -->
+<div class="absolute top-0 left-0 w-48 h-48 border-[12px] border-surface-container rounded-full"></div>
+<div class="absolute top-0 left-0 w-48 h-48 border-[12px] border-tertiary-fixed-dim rounded-full border-b-transparent border-l-transparent transform rotate-45"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center">
+<span class="text-3xl font-manrope font-black text-primary">Bullish</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Index: 82/100</span>
+</div>
+</div>
+<div class="w-full space-y-3 mt-4">
+<div class="flex justify-between items-center py-2 border-b border-surface-container">
+<span class="text-xs font-medium text-on-surface-variant">Social Velocity</span>
+<span class="text-xs font-bold text-on-tertiary-container">+18%</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-container">
+<span class="text-xs font-medium text-on-surface-variant">News Polarity</span>
+<span class="text-xs font-bold text-on-tertiary-container">Highly Positive</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Regional Intelligence / Map Preview Area -->
+<section class="col-span-12 bg-surface-container-low rounded-xl p-1 overflow-hidden h-[300px] relative">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 grayscale mix-blend-multiply" data-alt="Monochrome architectural city map of Singapore Central Business District with intricate street lines and harbor details" data-location="Singapore" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAtvohHpfJQ17S1-MlQe4Cahgk2syvl4He_CIodXRaPIpjBDdMHFczoDNAdcsPYbz8WZ1KU78KHAP0Wi1F4uomm6X3WL1-q9SSqFQkAtWEeZzVMOoQspWCE3rIwFMIAexOBMG6XBG9hUP08feRp3IvCAOQ0DgIoqR_o63sd9_FXHtxEAopMRJozqBOvgJkbdIEvFBs60fTNFwYDw1b_7Kih02qfCgx5TP5mvZBqcf1-Xk3seeKS7VrEwMwUABv1fxVjbiaVx7Ofsvg')">
+</div>
+<div class="relative h-full flex items-center justify-between px-12 z-10">
+<div class="max-w-md">
+<h4 class="text-2xl font-manrope font-extrabold text-primary mb-2">Regional Dynamics</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">The Sky-Ridge sector is witnessing an unprecedented 4.2% quarterly growth in digital infrastructure absorption rates, significantly outpacing the general market trend.</p>
+</div>
+<div class="bg-white/80 backdrop-blur-md p-6 rounded-xl shadow-xl border border-white">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<div class="p-2 bg-primary rounded-lg text-white">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Growth Forecast</p>
+<p class="font-manrope font-bold text-primary">+22.4% (3YR)</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="p-2 bg-tertiary-fixed rounded-lg text-on-tertiary-fixed">
+<span class="material-symbols-outlined">apartment</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Occupancy Ratio</p>
+<p class="font-manrope font-bold text-primary">96.8%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button for AI Help -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-2xl group-hover:hidden">auto_awesome</span>
+<span class="material-symbols-outlined text-2xl hidden group-hover:block" style="font-variation-settings: 'FILL' 1;">chat</span>
+<div class="absolute -top-2 -right-2 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-black px-2 py-1 rounded-full animate-pulse">LIVE</div>
+</button>
+</body></html>
+
+<!-- AI Recommendations -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>INVESTARA | Opportunity Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error-container": "#ffdad6",
+                        "outline": "#757682",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "surface": "#f7f9fb",
+                        "on-primary-fixed": "#00174a",
+                        "surface-dim": "#d8dadc",
+                        "surface-variant": "#e0e3e5",
+                        "inverse-primary": "#b3c5ff",
+                        "outline-variant": "#c5c6d2",
+                        "on-background": "#191c1e",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-container": "#002e2a",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#8fa7fe",
+                        "on-primary-container": "#758dd5",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "tertiary-fixed": "#57fae9",
+                        "on-surface": "#191c1e",
+                        "primary": "#00113a",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#00164e",
+                        "background": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed-variant": "#2a4386",
+                        "on-surface-variant": "#444650",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary": "#4059aa",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#2addcd",
+                        "on-tertiary-container": "#00a194",
+                        "on-secondary-container": "#1d3989",
+                        "tertiary": "#001715",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#264191",
+                        "surface-tint": "#435b9f",
+                        "primary-container": "#002366",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed-dim": "#b6c4ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm h-16 px-8 flex justify-between items-center w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tighter text-blue-900">INVESTARA</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="font-manrope font-bold tracking-tight text-sm text-slate-500 hover:text-blue-900 transition-colors" href="#">Dashboard</a>
+<a class="font-manrope font-bold tracking-tight text-sm text-blue-900 border-b-2 border-teal-500 pb-1" href="#">Marketplace</a>
+<a class="font-manrope font-bold tracking-tight text-sm text-slate-500 hover:text-blue-900 transition-colors" href="#">Insights</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Search opportunities..." type="text"/>
+</div>
+<button class="p-2 hover:bg-slate-50 rounded-lg text-slate-500 active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="User Profile Avatar" data-alt="professional portrait of a financial investor in a clean corporate setting with neutral lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDrK6Cib9PlvjRHhIWcs8P7txgs2yEQNLbfDeUggW6dZwMEdd8ieTpuvXEXCOmBzRbgVRDsqZG6--Z24xUFFX6ZLQRy-HYXzpq4TUDf8GeFL4lhpw6ls5GUJYYWOeuuPYooWRSMIGHuDiqRhTN6KvAnCxHaIRNWmLfATyJ-nq_ofcyhz6PkflUwNMaBhWIT-nTxHdDnwWpPEvVphvwfnT19aNlj6Dwro6VkDbkgLBOL9fCHoXOwxqZmL_XtE_oRMzVEf9ybGrUflI"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Hidden on small screens) -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 border-r border-slate-100 bg-white/80 backdrop-blur-2xl flex flex-col pt-20 pb-6 hidden lg:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-primary rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div>
+<h2 class="font-manrope font-extrabold text-blue-900 leading-tight">INVESTARA</h2>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Intelligence Layer</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-50 transition-all hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-inter text-sm font-medium">Overview</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-50 transition-all hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-inter text-sm font-medium">AI Recommendations</span>
+</a>
+<a class="flex items-center gap-3 bg-slate-100 text-blue-900 border-l-4 border-teal-500 px-4 py-3 rounded-r-xl font-bold" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-inter text-sm">Marketplace</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-50 transition-all hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span class="font-inter text-sm font-medium">Smart Match</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-50 transition-all hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-inter text-sm font-medium">Leakage Analyzer</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-50 transition-all hover:translate-x-1 duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">location_city</span>
+<span class="font-inter text-sm font-medium">Regional Profiles</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-3 rounded-xl font-bold text-sm shadow-lg shadow-blue-900/10 active:opacity-80 transition-opacity">
+                New Analysis
+            </button>
+<div class="mt-6 pt-6 border-t border-slate-100 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 px-4 py-2 hover:bg-slate-50 transition-all rounded-lg text-sm" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-2 hover:bg-slate-50 transition-all rounded-lg text-sm" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+                    Logout
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:pl-64 pt-16 min-h-screen">
+<div class="p-8 max-w-[1400px] mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<p class="text-on-tertiary-container font-bold text-xs tracking-[0.2em] uppercase mb-3 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+                        Opportunity Marketplace
+                    </p>
+<h1 class="font-headline text-5xl font-extrabold tracking-tight text-primary max-w-2xl">
+                        Curated Regional <span class="text-tertiary-fixed-dim">Investments</span>
+</h1>
+</div>
+<div class="bg-surface-container-low p-2 rounded-full flex gap-1">
+<button class="px-6 py-2 bg-white rounded-full text-sm font-bold shadow-sm text-primary">Active</button>
+<button class="px-6 py-2 text-sm font-medium text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">Archived</button>
+</div>
+</div>
+<!-- Filter Bar -->
+<section class="bg-surface-container-lowest rounded-2xl p-6 shadow-xl shadow-slate-200/50 mb-10 flex flex-wrap items-center gap-6">
+<div class="flex flex-col gap-2 min-w-[180px]">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Sector</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border-none rounded-lg py-2 pl-3 pr-8 text-sm font-medium text-primary focus:ring-1 focus:ring-outline-variant">
+<option>All Sectors</option>
+<option>Agriculture</option>
+<option>Tech</option>
+<option>Tourism</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 min-w-[180px]">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Region</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border-none rounded-lg py-2 pl-3 pr-8 text-sm font-medium text-primary focus:ring-1 focus:ring-outline-variant">
+<option>Global</option>
+<option>East Java</option>
+<option>Central Bali</option>
+<option>Sumatra Coast</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">location_on</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 min-w-[180px]">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Min. ROI</label>
+<div class="relative">
+<input class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-500" type="range"/>
+<div class="flex justify-between mt-1 text-[10px] font-medium text-slate-500">
+<span>5%</span>
+<span>25%+</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 min-w-[180px]">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Budget Range</label>
+<select class="appearance-none bg-surface-container-low border-none rounded-lg py-2 px-3 text-sm font-medium text-primary focus:ring-1 focus:ring-outline-variant">
+<option>$50k - $250k</option>
+<option>$250k - $1M</option>
+<option>$1M+</option>
+</select>
+</div>
+<div class="flex-1 flex justify-end">
+<button class="bg-primary text-white p-3 rounded-xl hover:bg-primary-container transition-colors shadow-lg shadow-blue-900/20">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</section>
+<!-- Layout: Grid + Side Panel -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-10">
+<!-- Listings Grid -->
+<div class="xl:col-span-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group border border-slate-50">
+<div class="relative h-48">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="vibrant organic farm with modern hydroponic greenhouse systems under a clear blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOKwxlwrWFiOkc2m3DPL4rhE29HOADoXKOqaRVxgMQRWGy7CGwwQ76K-lu6LkobGrKMmmYWH_FkY1vbwkee2HzcUXAeYNFQQV_YH0ZfP4HOmhLzB3S0rF0G0y0YhTd-vaeFvknOWe5e4T65id0MC1Yw3I63RGnCG-5yOEjICHzCJlKtuQ0sxU0P_2AAmVqScFyLYNB5zSO-RjiJ-pc2WiF8YCuAQhl4KK5UDBcqzrDiJEb5_lqa0qgBrduhadsfB75IW0tgf2BDes"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600 text-sm" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-wider">Agriculture</span>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-xl font-bold text-primary group-hover:text-secondary transition-colors">Madura Organic Salt Flats</h3>
+<p class="text-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                            East Java, Indonesia
+                                        </p>
+</div>
+<div class="text-right">
+<div class="text-teal-600 font-bold text-lg">18.4%</div>
+<div class="text-[10px] text-slate-400 font-bold uppercase">ROI Est.</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-slate-50">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img alt="investor" data-alt="professional portrait avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOIx2sYCrau7IhPBXaLaR9E6niX0372chI2pQklOWj0KrvkTiY9v8Xhmw2_SzmPXSqXbn4tpYw83XxT-V1l7y86oA2MSpY9NosyA37EOBvN4K7RAjUy7Yko06aK7EPL2u9ZF6Us_S6nI5-tNHZoIZiK5--0r4RIXZ1TlhAtajNd78XkGXJ2lH5xbv-ef9njWTXVlvz9svQ5LJ7HKRc8ZvZMJU2PHfcS5J-zUSsysiNTsyJ3xYJCwN0kmre_tyNorLalwMNdqZREDo"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img alt="investor" data-alt="professional portrait avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBuNQLi1cB30wzUsJqYomHHvEK240knJIGSA90iiL2SPCowFfKrqgZ9oiM4BCYphYNDueQG_-15SBIqQGJU8Q4kp8c_HKQcHkiISflz-hu5WTlB86ahSYdTXV8otO2eiR8DG9lPJBjMX9qu5nFufjnlMVCK5OSBXewTJPfU1x4AoVhdUC5qB8OltxtAmGJp9oeF6MJ-ZN8idZfCcaLeRH-BwO9MZZjwRqH2L1FmBisBcvkHqyeIkNppWAqBeugEJ0BN2qmzEBaizo"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500">
+                                            +12
+                                        </div>
+</div>
+<button class="text-sm font-bold text-primary hover:text-secondary flex items-center gap-1 group/btn">
+                                        Details <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group border border-slate-50">
+<div class="relative h-48">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="modern eco-friendly glass skyscraper with integrated vertical gardens reflecting the sunrise" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUzP-0RwSmQ2Ik5bdJUTGBSQWjo_GgN9X1BgV7efJYna2TNzmB9hpgqK5a8gqMtXunzQOqpIvf-_byt7LQUafW6tMZCJUon9L052-8AB-ljcMye06o1IjlGh05Fvlp2ptdfF1abMh1EQ0QAvz50BdmRicGYwpr1tLbjHmYWM0gqa90Bzl_r4svaoHRJidQE8OW7IDHPJljPXChttI_P_veFAXcSqO7mdzJWX3FRLJJ1Y43z9MD_ABvXeAuBHlVD9kO3-ViX5RAfy8"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-600 text-sm" style="font-variation-settings: 'FILL' 1;">devices</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-wider">Tech Hub</span>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-xl font-bold text-primary group-hover:text-secondary transition-colors">Surabaya Cloud Center</h3>
+<p class="text-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                            East Java, Indonesia
+                                        </p>
+</div>
+<div class="text-right">
+<div class="text-teal-600 font-bold text-lg">22.1%</div>
+<div class="text-[10px] text-slate-400 font-bold uppercase">ROI Est.</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-slate-50">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img alt="investor" data-alt="professional portrait avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_HAyzLccHKG3NYaywgeH8_4UO-jdfN8Dgvod28XaJSNiZ1TJGsRPjM5Ld0Rlle9T7Wp31hR3EXeSRu9VM51fuY8Blpm-aG5SFqOYFiHK56rGhOpMLMP17qfppkUXWGtyO74XKtio4B43NJBsVK0Q6A3RYVG9y3OPQi1FqvEpyVpy9Y7QLb31Mdrv2MyO_Uxcz-NopYYIEVMGItzbbvLT4_NFFlaQulAtUKdDbdEczFfgEp5a4ZgNRADAxrMIBnAf9weFFcn29L0U"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500">
+                                            +4
+                                        </div>
+</div>
+<button class="text-sm font-bold text-primary hover:text-secondary flex items-center gap-1 group/btn">
+                                        Details <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group border border-slate-50">
+<div class="relative h-48">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="luxury boutique resort on a cliffside overlooking a tropical ocean bay at sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEnxqQ7n0iSD31gQlUzHToBl7hF_lrXkyUIWBuRErUBYBUNoxhJsp3lR9dyj7vDRLEyeNKcNG-ie81bA-k12Iv-4IVJQYgeh6MFuoOKGGtzTxxgswqPKnqfS12pbJQgqPq3yr_xEQKF5yO3sxRdbZYsJfwhswOroQi7U8ifOQphG3A__bOi5T7nz29iRMjRIQYpf0NQ7QHOKV0ATsX3FIA96760aENPKvYKO7SbvCgAnIaOnCWlhWHohXT3swFiHT3tLhYUGLxhbY"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-600 text-sm" style="font-variation-settings: 'FILL' 1;">beach_access</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-wider">Tourism</span>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-xl font-bold text-primary group-hover:text-secondary transition-colors">Nusa Penida Eco-Resort</h3>
+<p class="text-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                            Bali, Indonesia
+                                        </p>
+</div>
+<div class="text-right">
+<div class="text-teal-600 font-bold text-lg">15.5%</div>
+<div class="text-[10px] text-slate-400 font-bold uppercase">ROI Est.</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-slate-50">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img alt="investor" data-alt="professional portrait avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjeHE662t-B3cuO23jVCXZjpMCFvyfUspAfCqbmyXZR33FVKmjB0lAj7LSq10FbzWxt847T-j7EwVT8Mpd7RAdCHZOnkm2wn4dRVcQpNtVrmCTvtHkx2v4FFwFA0CdPRaYjtQBwrOzymC0koA9qP4kbkEnp6GZnlFTizJv-rqt0mUPdTxxsEHgq_gH-ktVZo9ZkRUfHhtjjcbTaE18u42xZ3KGvKFzetKEwbh93VL7rpr5Za3xKxSOoR6PtHgregM2Z-BOm95t1Lg"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500">
+                                            +28
+                                        </div>
+</div>
+<button class="text-sm font-bold text-primary hover:text-secondary flex items-center gap-1 group/btn">
+                                        Details <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group border border-slate-50">
+<div class="relative h-48">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="expansive solar power plant with rows of solar panels in a green landscape under bright sun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3-Scp6iq11ucStc9A_S4cr8lD_NlQPDUuP7jfVBZ-YBcP8RF6HrV1bo2mkxZwqu75cbcjH8H8_xpxwXJ3rA_xmwg_W7fvitmwldWkz0z97a1zVoLWfzHELg2IlFaRX86-65qWRPsacUAJLMELMmOjNvLb5VPqXcZhv7XEmIZ09igEf1kkcEhtwk0Nqar4-m4RYvzNqyjbsr0SJtVBdbji0f8FJ80EG1udq-ExHsFLKMQTxILfXtwSR-yYOtL3J5utcrONDMeZkss"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-green-600 text-sm" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-wider">Renewables</span>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-xl font-bold text-primary group-hover:text-secondary transition-colors">Java Solar Grid Expansion</h3>
+<p class="text-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                            Central Java, Indonesia
+                                        </p>
+</div>
+<div class="text-right">
+<div class="text-teal-600 font-bold text-lg">12.8%</div>
+<div class="text-[10px] text-slate-400 font-bold uppercase">ROI Est.</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-slate-50">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img alt="investor" data-alt="professional portrait avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCji6sDmDuBayH8AQ-D1BeDbrRA5Mo7992VjoHM-w7Sj9MQNp0UR0UdpVkS9EGg5xGLi9og3nyRbiRZVOLliUIzQSnIpzc-O1jHvJfdcLCigSIbb1lSldZ5XNFMKxJGkKZ6sn5C-3k5ReToqLBk_9KbOfAJxfmQ_168zSQnsz39v9T6XF--JIQEyegY5pA-PaP0kGsv2twHoir520cYloHJoOXY1S8uVAEYDLBHBN4BxsITmV1skVmmaHMYT9m09IihHJgmKmfd_sA"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500">
+                                            +19
+                                        </div>
+</div>
+<button class="text-sm font-bold text-primary hover:text-secondary flex items-center gap-1 group/btn">
+                                        Details <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Panel: Market Stats -->
+<aside class="xl:col-span-4 space-y-8">
+<!-- Quick Stats Card -->
+<div class="bg-primary-container rounded-3xl p-8 text-white relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline text-2xl font-bold mb-6">Market Pulse</h3>
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<span class="text-primary-fixed-dim text-sm">Trending Sector</span>
+<span class="font-bold text-tertiary-fixed">Agriculture</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-primary-fixed-dim text-sm">Total Active Value</span>
+<span class="font-bold">$48.2M</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-primary-fixed-dim text-sm">Investor Match Rate</span>
+<span class="font-bold text-teal-400">+14% MoM</span>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-white/10">
+<p class="text-xs text-primary-fixed-dim leading-relaxed">
+                                    "AI Insight: Regional agriculture yields in East Java are projected to rise by 8.4% due to new water management tech."
+                                </p>
+</div>
+</div>
+<!-- Abstract bg decoration -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-tertiary-fixed-dim/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Sector Heatmap (Placeholder/Simplified) -->
+<div class="bg-surface-container-low rounded-3xl p-8">
+<h4 class="font-headline text-lg font-bold text-primary mb-6">Trending This Month</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm text-primary group-hover:bg-tertiary-fixed-dim group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">agriculture</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-sm font-bold text-primary">Agri-Tech</span>
+<span class="text-xs font-medium text-teal-600">82% Interest</span>
+</div>
+<div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-teal-500 rounded-full" style="width: 82%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm text-primary group-hover:bg-tertiary-fixed-dim group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">hotel</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-sm font-bold text-primary">Eco-Tourism</span>
+<span class="text-xs font-medium text-teal-600">65% Interest</span>
+</div>
+<div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-teal-500 rounded-full" style="width: 65%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm text-primary group-hover:bg-tertiary-fixed-dim group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-sm font-bold text-primary">Energy</span>
+<span class="text-xs font-medium text-teal-600">48% Interest</span>
+</div>
+<div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-teal-500 rounded-full" style="width: 48%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CTA Ad -->
+<div class="bg-surface-container-lowest border-2 border-dashed border-slate-200 rounded-3xl p-8 text-center">
+<div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-slate-400">add_business</span>
+</div>
+<h5 class="font-bold text-primary mb-2">List Your Project</h5>
+<p class="text-sm text-slate-500 mb-6">Connect with over 5,000 verified regional investors.</p>
+<button class="text-sm font-bold text-primary px-6 py-2 rounded-full border border-slate-200 hover:bg-slate-50 transition-colors">
+                            Apply Now
+                        </button>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</body></html>
+
+<!-- Marketplace -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>INVESTARA | Smart Matching System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "outline": "#757682",
+              "surface-container-high": "#e6e8ea",
+              "primary-fixed-dim": "#b3c5ff",
+              "surface": "#f7f9fb",
+              "on-primary-fixed": "#00174a",
+              "surface-dim": "#d8dadc",
+              "surface-variant": "#e0e3e5",
+              "inverse-primary": "#b3c5ff",
+              "outline-variant": "#c5c6d2",
+              "on-background": "#191c1e",
+              "secondary-fixed": "#dce1ff",
+              "surface-container-low": "#f2f4f6",
+              "tertiary-container": "#002e2a",
+              "on-secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "secondary-container": "#8fa7fe",
+              "on-primary-container": "#758dd5",
+              "surface-container-highest": "#e0e3e5",
+              "on-tertiary-fixed": "#00201d",
+              "surface-bright": "#f7f9fb",
+              "on-tertiary-fixed-variant": "#005049",
+              "tertiary-fixed": "#57fae9",
+              "on-surface": "#191c1e",
+              "primary": "#00113a",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#00164e",
+              "background": "#f7f9fb",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed-variant": "#2a4386",
+              "on-surface-variant": "#444650",
+              "inverse-on-surface": "#eff1f3",
+              "on-error": "#ffffff",
+              "primary-fixed": "#dbe1ff",
+              "secondary": "#4059aa",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#2addcd",
+              "on-tertiary-container": "#00a194",
+              "on-secondary-container": "#1d3989",
+              "tertiary": "#001715",
+              "on-error-container": "#93000a",
+              "on-secondary-fixed-variant": "#264191",
+              "surface-tint": "#435b9f",
+              "primary-container": "#002366",
+              "surface-container": "#eceef0",
+              "secondary-fixed-dim": "#b6c4ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #00113a 0%, #002366 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .score-ring {
+            stroke-dasharray: 440;
+            stroke-dashoffset: 26; /* Represents ~94% */
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center h-16 px-8 w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tighter text-blue-900 dark:text-white font-headline">INVESTARA</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-slate-200 transition-colors font-headline font-bold tracking-tight text-sm" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-slate-200 transition-colors font-headline font-bold tracking-tight text-sm" href="#">Marketplace</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-slate-200 transition-colors font-headline font-bold tracking-tight text-sm" href="#">Insights</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined p-2 text-slate-500 hover:bg-slate-50 rounded-lg cursor-pointer">notifications</span>
+</div>
+<span class="material-symbols-outlined p-2 text-slate-500 hover:bg-slate-50 rounded-lg cursor-pointer">settings</span>
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden ml-2 border border-outline-variant/20">
+<img alt="User Profile Avatar" data-alt="professional headshot of a senior investment analyst in a light-filled modern office studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYndQ47eRu_0IeGSRkwpIgrmrMAixSO7eDoM7pEebTr4xcOaA7SFruAqDEpCPM_pJMOOYixo5gAow7G7nLcWe93ArDqJhkQMhNO0Assf09R_1BOmSZBs5VGolQvHxbKyhaX-XNNT7ajYrGLwCIOn9HSzCzaCYDnn5OX2CsXoVqYQaeMlvvxQ63cTNw9Hn2s6mlWox4POlaOf395sBFe9qiSnWzy9ihbul4O09gH6-PSK2cnw9R7HET1Sc0ssOPjAIdicwUtDXSR8c"/>
+</div>
+</div>
+</div>
+<div class="bg-slate-100/50 dark:bg-slate-800/50 h-[1px]"></div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 border-r border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-2xl flex flex-col h-screen pt-20 pb-6 shadow-xl dark:shadow-none">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div>
+<h2 class="font-headline font-extrabold text-blue-900 dark:text-white text-sm leading-tight">INVESTARA</h2>
+<p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Intelligence Layer</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1 px-2">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm font-medium hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm font-medium hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">auto_awesome</span> AI Recommendations
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm font-medium hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">explore</span> Marketplace
+            </a>
+<a class="flex items-center gap-3 bg-slate-100 dark:bg-slate-900 text-blue-900 dark:text-teal-400 border-l-4 border-teal-500 px-4 py-3 rounded-r-xl font-bold font-inter text-sm font-medium hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handshake</span> Smart Match
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm font-medium hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span> Leakage Analyzer
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm font-medium hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">location_city</span> Regional Profiles
+            </a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-sm">add</span> New Analysis
+            </button>
+<div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+<a class="flex items-center gap-3 text-slate-500 px-4 py-2 hover:text-primary transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined">help</span> Support
+                </a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-2 hover:text-error transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined">logout</span> Logout
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 px-10 pb-12">
+<header class="flex justify-between items-end mb-10">
+<div class="max-w-2xl">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-tertiary-fixed/10 text-on-tertiary-container rounded-full text-xs font-bold mb-4">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                    AI-POWERED MATCHING ENGINE
+                </span>
+<h1 class="text-display-lg font-headline font-extrabold text-primary tracking-tight text-5xl mb-4 leading-tight">
+                    Smart Matching <span class="text-on-primary-container">System</span>
+</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed font-light">
+                    Deep neural analysis of investor liquidity profiles versus regional development requirements in <span class="font-semibold text-primary">Nordic Green Corridor</span>.
+                </p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-3 bg-surface-container-high text-on-surface rounded-xl font-bold text-sm transition-all hover:bg-surface-container-highest">
+                    Export Analysis
+                </button>
+<button class="px-6 py-3 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold text-sm shadow-xl shadow-primary/20">
+                    Connect Now
+                </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Centerpiece: Compatibility Score -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-lowest rounded-xl p-8 flex flex-col items-center justify-center relative overflow-hidden shadow-2xl shadow-on-surface/5">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-9xl">analytics</span>
+</div>
+<h3 class="font-headline font-bold text-on-surface-variant text-sm uppercase tracking-widest mb-10">Compatibility Score</h3>
+<div class="relative flex items-center justify-center">
+<svg class="w-64 h-64">
+<circle class="text-surface-container-high" cx="128" cy="128" fill="transparent" r="70" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-tertiary-fixed-dim score-ring" cx="128" cy="128" fill="transparent" r="70" stroke="currentColor" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-6xl font-headline font-black text-primary">94<span class="text-3xl text-on-primary-container">%</span></span>
+<span class="text-xs font-bold text-on-tertiary-container mt-1">HIGH PRECISION</span>
+</div>
+</div>
+<div class="mt-10 grid grid-cols-2 gap-8 w-full">
+<div class="text-center">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase mb-1">Risk Parity</p>
+<p class="text-xl font-headline font-bold text-primary">Optimal</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase mb-1">Timeline Sync</p>
+<p class="text-xl font-headline font-bold text-primary">2.4 Years</p>
+</div>
+</div>
+</div>
+<!-- Match Breakdown -->
+<div class="col-span-12 lg:col-span-7 space-y-6">
+<div class="bg-primary text-white rounded-xl p-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-teal-400/10 blur-[100px] -mr-32 -mt-32"></div>
+<h3 class="font-headline font-bold text-teal-400 text-sm uppercase tracking-widest mb-6">Match Breakdown</h3>
+<ul class="space-y-6">
+<li class="flex items-start gap-4 group">
+<div class="mt-1 w-6 h-6 rounded-full bg-teal-400/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-teal-400 text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h4 class="font-bold text-white leading-tight">Shared Sustainability Goals</h4>
+<p class="text-blue-100/60 text-sm mt-1">Investor ESG mandate 2024 aligns with the Region's Net Zero 2030 Hydrogen Initiative.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 rounded-full bg-teal-400/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-teal-400 text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h4 class="font-bold text-white leading-tight">Capital Deployment Velocity</h4>
+<p class="text-blue-100/60 text-sm mt-1">Liquidity cycles match the project's Phase II infrastructure roll-out schedule (Q3 2024).</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 rounded-full bg-teal-400/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-teal-400 text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h4 class="font-bold text-white leading-tight">Sector Expertise Overlap</h4>
+<p class="text-blue-100/60 text-sm mt-1">Previous 14 portfolio wins in Nordic logistics provide critical operational synergy.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/10">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline font-bold text-primary">Strategic Advantage</h3>
+<span class="text-xs font-bold text-on-surface-variant">CONFIDENCE: 98.2%</span>
+</div>
+<div class="h-2 w-full bg-white rounded-full overflow-hidden">
+<div class="h-full bg-teal-500 rounded-full" style="width: 98.2%"></div>
+</div>
+<p class="mt-4 text-sm text-on-surface-variant italic">"This match represents the highest fiscal alignment detected in the Northern European sector this quarter."</p>
+</div>
+</div>
+<!-- Side-by-Side Comparison -->
+<div class="col-span-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Investor Profile -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-14 h-14 rounded-2xl bg-secondary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">account_balance</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase">Subject Profile</p>
+<h3 class="text-xl font-headline font-extrabold text-primary">Nordic Equity Partners</h3>
+</div>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-surface rounded-xl flex justify-between items-center">
+<span class="text-sm font-medium text-on-surface-variant">Target Sector</span>
+<span class="text-sm font-bold text-primary">Green Infrastructure</span>
+</div>
+<div class="p-4 bg-surface rounded-xl flex justify-between items-center">
+<span class="text-sm font-medium text-on-surface-variant">Min Ticket Size</span>
+<span class="text-sm font-bold text-primary">$45.0M</span>
+</div>
+<div class="p-4 bg-surface rounded-xl flex justify-between items-center">
+<span class="text-sm font-medium text-on-surface-variant">Risk Appetite</span>
+<span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-[10px] font-bold">MODERATE-LOW</span>
+</div>
+</div>
+</div>
+<!-- Project Requirements -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-14 h-14 rounded-2xl bg-tertiary-fixed/30 flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-3xl">hub</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase">Target Requirements</p>
+<h3 class="text-xl font-headline font-extrabold text-primary">Oulu Port Expansion</h3>
+</div>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-surface rounded-xl flex justify-between items-center border-l-4 border-teal-500">
+<span class="text-sm font-medium text-on-surface-variant">Required Expertise</span>
+<span class="text-sm font-bold text-primary">Maritime Logistics</span>
+</div>
+<div class="p-4 bg-surface rounded-xl flex justify-between items-center border-l-4 border-teal-500">
+<span class="text-sm font-medium text-on-surface-variant">Funding Gap</span>
+<span class="text-sm font-bold text-primary">$52.5M</span>
+</div>
+<div class="p-4 bg-surface rounded-xl flex justify-between items-center border-l-4 border-teal-500">
+<span class="text-sm font-medium text-on-surface-variant">Governance</span>
+<span class="px-2 py-1 bg-teal-100 text-teal-700 rounded text-[10px] font-bold">ESG COMPLIANT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Suggested Partners -->
+<div class="col-span-12 bg-white rounded-xl p-8 shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-2xl font-headline font-extrabold text-primary">Synergistic Partners</h3>
+<p class="text-on-surface-variant text-sm mt-1">Local entities recommended for tripartite collaboration.</p>
+</div>
+<button class="text-sm font-bold text-secondary flex items-center gap-1 hover:underline">
+                        View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-6 bg-surface-container-low rounded-xl group hover:bg-white hover:shadow-xl transition-all border border-transparent hover:border-outline-variant/20">
+<div class="flex items-center gap-4 mb-4">
+<img alt="Partner Logo" class="w-12 h-12 rounded-lg object-cover" data-alt="minimalist corporate logo of a clean energy company with modern blue and white color scheme" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKbIXqsBR6XN-3KVBA2UJrTuso8A-Bo-nBzAuTlGp3Gqbo9_wlDGw45HRL4khC0T_ipcs49IAc4qHgTysG1FV3aKbYLVJpZl9JH3ABn4YS8hAAlwG6gem6J22u4oLFBNnSzkjntsn-AHYoBASeQFJCk1M6EA1VP0xF-a9miuda96qUKfFZKKenrR7RR6m2UpUnWfclIv1fOf_8EZt9ukBhnO6iJ5Gx0M9OFgtDtCpWETCYyc8wDBXxc96sHNafDzY2caxPXxPWzA8"/>
+<div>
+<h4 class="font-bold text-primary">Finnish Energy Authority</h4>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">GOVERNMENT AGENCY</p>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">Provides regulatory guidance and grid integration subsidies for port electrification.</p>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-white text-on-surface rounded text-[10px] font-bold">Regulatory</span>
+<span class="px-2 py-1 bg-white text-on-surface rounded text-[10px] font-bold">Grants</span>
+</div>
+</div>
+<div class="p-6 bg-surface-container-low rounded-xl group hover:bg-white hover:shadow-xl transition-all border border-transparent hover:border-outline-variant/20">
+<div class="flex items-center gap-4 mb-4">
+<img alt="Partner Logo" class="w-12 h-12 rounded-lg object-cover" data-alt="architectural close up of a modern glass skyscraper reflecting a bright blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu_loWagsMipmC3j0fI8Hxiph6Nv21vRjPxSQW7UpiqQ9-NLqoDZ_Js2BotW5P-n5J0lG1JK6xOv7tz20P1tFpJmrqAx9fmYUUie0OePQ6bDU587BfuTOm8_KzMSkmti_zFckIUedO3Od9Xz5oeH1X7ccejMKmR4mLaIEMY-Z_rRcs0eytd4GNb19HHv8gwjwYvrz3y51SMzVx9RXY8CJdOzC8EqSOzWWct_ZmtddSQy70itzpS6eu5GHMXxUU_51Kg5F0jryTBA4"/>
+<div>
+<h4 class="font-bold text-primary">Helsinki Tech Hub</h4>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">LOCAL BUSINESS</p>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">Specialists in smart-port automation software and AI-driven predictive maintenance.</p>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-white text-on-surface rounded text-[10px] font-bold">Technology</span>
+<span class="px-2 py-1 bg-white text-on-surface rounded text-[10px] font-bold">Automation</span>
+</div>
+</div>
+<div class="p-6 bg-surface-container-low rounded-xl group hover:bg-white hover:shadow-xl transition-all border border-transparent hover:border-outline-variant/20">
+<div class="flex items-center gap-4 mb-4">
+<img alt="Partner Logo" class="w-12 h-12 rounded-lg object-cover" data-alt="aerial view of a bustling container terminal with bright primary colored shipping containers neatly stacked" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWFRvpakf7fADnkpulShtCsZfcWv4KakD6B6LwM265PefjXo-HoCT1Y6-FD_5_2skQT4JOUJyGdQ0tW-Tdk7zj9ms9gDn1ghmtd1Ojx_6bMSNIkK61W5VxzXqRHwUzIAclxDK0i5iZBklpZ2b8cruM1YbA8D2-xO6XaHzwiN2R1YU6y3VLsUN8AIPY0oRMMyazvCvx2mboB9ncqKo3Lkka53e3vthKuY_LWqMeYShWO0ooQ73xqW2ltrZt6eb4FnrdwMOQ__dbSR8"/>
+<div>
+<h4 class="font-bold text-primary">Baltic Green Logistics</h4>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">OPERATIONS</p>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">Existing ground-fleet operator with established supply chains across the Nordic corridor.</p>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-white text-on-surface rounded text-[10px] font-bold">Operations</span>
+<span class="px-2 py-1 bg-white text-on-surface rounded text-[10px] font-bold">Sustainability</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating AI Prompt (Contextual Element) -->
+<div class="fixed bottom-8 right-8 z-50">
+<div class="glass-panel p-4 rounded-2xl shadow-2xl border border-white/50 flex items-center gap-4 max-w-sm">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-tertiary-fixed to-secondary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant">AI INSIGHT</p>
+<p class="text-sm font-bold text-primary">Should I generate a draft Investment MOU for this match?</p>
+</div>
+<button class="bg-primary text-white p-2 rounded-lg hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</body></html>
+
+<!-- Smart Match -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>INVESTARA - Regional Profile: Madura</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#00113a",
+              "secondary": "#4059aa",
+              "tertiary": "#00a194",
+              "tertiary-fixed": "#57fae9",
+              "surface": "#f7f9fb",
+              "on-surface": "#191c1e",
+              "on-surface-variant": "#444650",
+              "outline-variant": "#c5c6d2",
+            },
+            fontFamily: {
+              "headline": ["Manrope", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            backgroundImage: {
+                'mesh-gradient': 'radial-gradient(at 0% 0%, hsla(225,39%,30%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(174,100%,49%,0.1) 0, transparent 50%), radial-gradient(at 100% 100%, hsla(225,39%,30%,0.05) 0, transparent 50%)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .radar-svg { transform: rotate(-18deg); }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #57fae9 0%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased bg-mesh-gradient min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 border-r border-slate-100 bg-white/80 backdrop-blur-2xl flex flex-col pt-20 pb-6 shadow-xl">
+<div class="px-6 mb-8">
+<h1 class="font-headline font-extrabold text-blue-900 text-xl tracking-tighter">INVESTARA</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Intelligence Layer</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-50 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Overview</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-50 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-medium text-sm">AI Recommendations</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-50 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-medium text-sm">Marketplace</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-50 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span class="font-medium text-sm">Smart Match</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-50 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-medium text-sm">Leakage Analyzer</span>
+</a>
+<a class="flex items-center gap-3 bg-slate-100 text-blue-900 border-l-4 border-teal-500 px-4 py-3 rounded-r-xl font-bold transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_city</span>
+<span class="font-medium text-sm">Regional Profiles</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-1">
+<button class="w-full mb-4 bg-primary text-white py-3 rounded-xl font-bold text-sm shadow-lg hover:shadow-primary/20 transition-all active:scale-95">
+            New Analysis
+        </button>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-2 hover:bg-slate-50 transition-all text-xs" href="#">
+<span class="material-symbols-outlined text-lg">help</span> Support
+        </a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-2 hover:bg-slate-50 transition-all text-xs" href="#">
+<span class="material-symbols-outlined text-lg">logout</span> Logout
+        </a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm h-16 px-8 flex justify-between items-center ml-0 md:pl-72">
+<div class="flex items-center gap-8">
+<div class="hidden md:flex gap-6">
+<a class="font-manrope font-bold tracking-tight text-sm text-slate-500 hover:text-blue-900 transition-colors" href="#">Dashboard</a>
+<a class="font-manrope font-bold tracking-tight text-sm text-slate-500 hover:text-blue-900 transition-colors" href="#">Marketplace</a>
+<a class="font-manrope font-bold tracking-tight text-sm text-slate-500 hover:text-blue-900 transition-colors" href="#">Insights</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 text-xs w-64 focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search regions..." type="text"/>
+</div>
+<button class="p-2 hover:bg-slate-50 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-slate-600">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden ring-2 ring-white">
+<img alt="User Profile Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY3CL9_DocSkhbV0RF-t1EJ02YZ58BwOCnq5z62qps3De7JA8XUjILyknD__oGp3_lYjpP49nrMNyUcHrnd9hZnjGbL0SS8k67p-zWNyeit7oDColqk8m5YQwIsrjg4KEIGZ2t7dqFuriTUw40UhAoZ7MbflNFMZ1AU-AY_CldHv8sF1bPu4UtV2eunZyzvWSdY2jpshiKM83uLh-sBBfLJoNRidiMPGe7sAyH0zhytj9OB1zQpMeutDzvOnx-TlpuaW1S2YEvH2Q"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pl-64 pr-8 pb-12">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Futuristic Hero Section -->
+<section class="relative h-[540px] rounded-[2.5rem] overflow-hidden shadow-2xl group">
+<img alt="Madura Landscape" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGlO6zIAExqvVGYHTJqCoxkiN1Y8FAvzTzFgUA_2eJhmhVVUGuoZ-HGOAqYdBs8EdzokeHZ2XkDD6r0838C3h7INW6dZZJKrhrMgC00MhNnB8CrDLkeAdyYbq79uRNuciJQyZE0BPN_FTRCn73cOz7r2qfoKBBcbqskH0B4nPIfUMyGTjx7tJnbKldpbtHhpvsbYTko5My3LQNeVNseboLLQRtVh6FsdZG1bWbKQjLKLG7D4dFxvvl5jucT4mlmQmB52XKByMFgow"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute top-8 right-8">
+<div class="flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary-fixed"></span>
+</span>
+<span class="text-[10px] font-bold text-white uppercase tracking-[0.2em]">Live Intelligence Active</span>
+</div>
+</div>
+<div class="absolute inset-0 p-12 flex flex-col justify-end">
+<div class="max-w-4xl grid grid-cols-12 gap-8 items-end">
+<div class="col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 bg-primary/40 backdrop-blur-md px-4 py-1 rounded-lg border border-white/10">
+<span class="material-symbols-outlined text-tertiary-fixed text-sm">verified_user</span>
+<span class="text-xs font-bold text-white tracking-widest uppercase">Verified Tier 1 Region</span>
+</div>
+<h2 class="font-headline text-7xl font-extrabold text-white tracking-tighter leading-[0.9]">Madura<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-tertiary-fixed to-blue-300">Hub Excellence</span></h2>
+<p class="text-white/70 text-lg font-light leading-relaxed max-w-lg">The salt island evolving into a diversified industrial hub through maritime excellence and infrastructure modernization.</p>
+<div class="flex gap-4">
+<button class="bg-tertiary text-white px-8 py-4 rounded-2xl font-bold flex items-center gap-3 shadow-xl hover:shadow-tertiary/20 hover:-translate-y-1 transition-all">
+<span class="material-symbols-outlined">download</span> Download Full Dossier
+                            </button>
+<button class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-2xl font-bold hover:bg-white/20 transition-all">
+                                Comparative Data
+                            </button>
+</div>
+</div>
+<div class="col-span-5 grid grid-cols-2 gap-4">
+<div class="glass-panel p-6 rounded-3xl text-primary text-center">
+<p class="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-1">Regional GDP</p>
+<p class="text-4xl font-headline font-black text-primary">$4.2B</p>
+<p class="text-[10px] text-tertiary font-bold mt-2">+5.2% YoY</p>
+</div>
+<div class="glass-panel p-6 rounded-3xl text-primary text-center">
+<p class="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-1">Growth Forecast</p>
+<p class="text-4xl font-headline font-black text-primary">8.4%</p>
+<p class="text-[10px] text-tertiary font-bold mt-2">Projection Q4</p>
+</div>
+<div class="glass-panel p-6 rounded-3xl text-primary text-center col-span-2">
+<p class="text-[10px] font-black uppercase text-slate-500 tracking-widest mb-1">Demographics</p>
+<div class="flex justify-between items-center px-4">
+<div class="text-left">
+<p class="text-2xl font-headline font-bold">4.1M</p>
+<p class="text-[10px] text-slate-400">Total Pop.</p>
+</div>
+<div class="h-8 w-px bg-slate-200"></div>
+<div class="text-right">
+<p class="text-2xl font-headline font-bold">68%</p>
+<p class="text-[10px] text-slate-400">Prod. Age</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Intelligence Grid -->
+<section class="grid grid-cols-12 gap-8">
+<!-- Sector Potential - Advanced Viz -->
+<div class="col-span-8 bg-white/60 backdrop-blur-md p-10 rounded-[2.5rem] border border-white shadow-sm flex flex-col">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h3 class="font-headline text-3xl font-bold text-primary tracking-tight">Sector Potential</h3>
+<p class="text-on-surface-variant/70 text-sm mt-1">Comparative industrial output and projected yields.</p>
+</div>
+<div class="flex gap-2">
+<span class="h-10 w-10 rounded-xl bg-slate-100 flex items-center justify-center text-primary material-symbols-outlined">analytics</span>
+<span class="h-10 w-10 rounded-xl bg-slate-100 flex items-center justify-center text-primary material-symbols-outlined">filter_list</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-12 flex-1 items-center">
+<!-- High-fidelity progress bars -->
+<div class="space-y-8">
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<span class="text-sm font-bold text-slate-700">Salt Production &amp; Chemicals</span>
+<span class="text-xl font-headline font-black text-primary">92%</span>
+</div>
+<div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-blue-400 rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<span class="text-sm font-bold text-slate-700">Maritime &amp; Shipbuilding</span>
+<span class="text-xl font-headline font-black text-primary">76%</span>
+</div>
+<div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-blue-400 rounded-full" style="width: 76%"></div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<span class="text-sm font-bold text-slate-700">Sustainable Agriculture</span>
+<span class="text-xl font-headline font-black text-primary">64%</span>
+</div>
+<div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-blue-400 rounded-full" style="width: 64%"></div>
+</div>
+</div>
+</div>
+<!-- Circular Viz / Donut Context -->
+<div class="relative flex items-center justify-center">
+<div class="w-64 h-64 rounded-full border-[16px] border-slate-50 flex items-center justify-center relative">
+<svg class="absolute inset-0 w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle class="text-tertiary-fixed stroke-current" cx="50" cy="50" fill="transparent" r="42" stroke-dasharray="264" stroke-dashoffset="132" stroke-linecap="round" stroke-width="16"></circle>
+</svg>
+<div class="text-center">
+<p class="text-[10px] font-black uppercase text-slate-400 tracking-widest">Growth</p>
+<p class="text-4xl font-headline font-black text-tertiary">+114%</p>
+<p class="text-xs font-medium text-slate-500 mt-1">Tourism Alpha</p>
+</div>
+</div>
+<div class="absolute top-0 right-0 bg-white p-4 rounded-2xl shadow-lg border border-slate-50 max-w-[120px]">
+<p class="text-[9px] font-bold text-tertiary uppercase mb-1">AI Projection</p>
+<p class="text-[11px] leading-tight text-slate-600">Tourism sector to double by 2026.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Infrastructure - Radar Chart Concept -->
+<div class="col-span-4 bg-primary p-10 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-tertiary-fixed/10 blur-[100px] rounded-full -translate-y-1/2 translate-x-1/2"></div>
+<h3 class="font-headline text-2xl font-bold mb-8 relative z-10">Infrastructure <br/> Readiness</h3>
+<div class="flex justify-center my-8 relative z-10">
+<svg class="radar-svg w-48 h-48" viewbox="0 0 100 100">
+<circle class="stroke-white/10" cx="50" cy="50" fill="none" r="48" stroke-width="0.5"></circle>
+<circle class="stroke-white/10" cx="50" cy="50" fill="none" r="32" stroke-width="0.5"></circle>
+<circle class="stroke-white/10" cx="50" cy="50" fill="none" r="16" stroke-width="0.5"></circle>
+<path class="fill-tertiary-fixed/40 stroke-tertiary-fixed stroke-2" d="M 50 10 L 85 50 L 50 90 L 15 50 Z"></path>
+</svg>
+</div>
+<div class="space-y-4 relative z-10">
+<div class="flex items-center justify-between p-3 bg-white/5 rounded-2xl border border-white/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed text-lg">directions_boat</span>
+<span class="text-sm font-medium">Port Facility</span>
+</div>
+<span class="font-bold text-lg">8.5</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/5 rounded-2xl border border-white/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed text-lg">bolt</span>
+<span class="text-sm font-medium">Energy Grid</span>
+</div>
+<span class="font-bold text-lg">7.2</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/5 rounded-2xl border border-white/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed text-lg">cell_tower</span>
+<span class="text-sm font-medium">5G Connectivity</span>
+</div>
+<span class="font-bold text-lg">9.1</span>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-white/10 relative z-10">
+<p class="text-[10px] uppercase font-bold text-tertiary-fixed mb-1">Analyst Insight</p>
+<p class="text-xs text-white/70 italic leading-relaxed">"Digital connectivity scores outpace regional average by 14%."</p>
+</div>
+</div>
+</section>
+<!-- Interactive Timeline & Incentives -->
+<section class="grid grid-cols-12 gap-8">
+<!-- Investment Timeline -->
+<div class="col-span-5 bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col">
+<h3 class="font-headline text-2xl font-bold text-primary mb-10 tracking-tight">Investment Roadmap</h3>
+<div class="flex-1 space-y-12 relative timeline-line">
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 h-6 w-6 rounded-full bg-tertiary-fixed flex items-center justify-center ring-8 ring-tertiary-fixed/20 z-10">
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+</div>
+<p class="text-[10px] font-black text-tertiary tracking-widest uppercase mb-1">Current - Q2 2024</p>
+<h4 class="font-bold text-primary text-lg">Suramadu Logistics Hub</h4>
+<p class="text-sm text-slate-500 mt-2 leading-relaxed">Phase 1 integration of the automated container terminal servicing East Java.</p>
+</div>
+<div class="relative pl-10 opacity-70">
+<div class="absolute left-0 top-1 h-6 w-6 rounded-full bg-slate-200 flex items-center justify-center z-10">
+<div class="h-2 w-2 rounded-full bg-slate-400"></div>
+</div>
+<p class="text-[10px] font-black text-slate-400 tracking-widest uppercase mb-1">Completed - 2022</p>
+<h4 class="font-bold text-slate-700">Special Economic Zone</h4>
+<p class="text-sm text-slate-500 mt-1">Official designation of maritime industrial cluster status.</p>
+</div>
+<div class="relative pl-10 opacity-70">
+<div class="absolute left-0 top-1 h-6 w-6 rounded-full bg-slate-200 flex items-center justify-center z-10">
+<div class="h-2 w-2 rounded-full bg-slate-400"></div>
+</div>
+<p class="text-[10px] font-black text-slate-400 tracking-widest uppercase mb-1">Completed - 2019</p>
+<h4 class="font-bold text-slate-700">Gas Pipeline Subsea</h4>
+<p class="text-sm text-slate-500 mt-1">45km extension providing 400MMSCFD industrial energy.</p>
+</div>
+</div>
+</div>
+<!-- Active Incentives Grid -->
+<div class="col-span-7 space-y-8">
+<div class="flex justify-between items-center">
+<h3 class="font-headline text-2xl font-bold text-primary tracking-tight flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-3xl">verified</span>
+                        Active Incentives
+                    </h3>
+<button class="text-xs font-bold text-primary flex items-center gap-1 hover:underline">
+                        View All Benefits <span class="material-symbols-outlined text-sm">arrow_outward</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<!-- Card 1 -->
+<div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all group">
+<div class="flex justify-between items-start mb-6">
+<div class="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="bg-tertiary-fixed/20 text-tertiary text-[10px] font-black px-3 py-1 rounded-full uppercase">High Availability</span>
+</div>
+<h5 class="font-bold text-primary text-lg leading-tight mb-2">Corporate Tax Holiday</h5>
+<p class="text-sm text-slate-500 mb-6">Up to 15 years for pioneer industries with investments above $35M.</p>
+<button class="w-full py-3 bg-slate-50 rounded-xl text-primary font-bold text-xs group-hover:bg-primary group-hover:text-white transition-colors">Apply Selection</button>
+</div>
+<!-- Card 2 -->
+<div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all group">
+<div class="flex justify-between items-start mb-6">
+<div class="h-12 w-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<span class="bg-blue-50 text-blue-600 text-[10px] font-black px-3 py-1 rounded-full uppercase">Permanent</span>
+</div>
+<h5 class="font-bold text-primary text-lg leading-tight mb-2">Import Duty Exemption</h5>
+<p class="text-sm text-slate-500 mb-6">Zero duty on raw materials and machinery for export production.</p>
+<button class="w-full py-3 bg-slate-50 rounded-xl text-primary font-bold text-xs group-hover:bg-primary group-hover:text-white transition-colors">Apply Selection</button>
+</div>
+<!-- Card 3 (Wide) -->
+<div class="col-span-2 bg-gradient-to-r from-primary to-secondary p-8 rounded-[2.5rem] text-white flex items-center justify-between group cursor-pointer overflow-hidden relative">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/5 -translate-y-1/2 translate-x-1/2 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex gap-6 items-center">
+<div class="h-16 w-16 rounded-3xl bg-white/10 flex items-center justify-center text-tertiary-fixed">
+<span class="material-symbols-outlined text-4xl">speed</span>
+</div>
+<div>
+<h5 class="font-bold text-xl">Accelerated Licensing Pathway</h5>
+<p class="text-white/60 text-sm">Guaranteed processing within 72 hours via OSS Single Portal.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-3xl opacity-50 group-hover:opacity-100 group-hover:translate-x-2 transition-all">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Context & Map -->
+<div class="fixed bottom-10 right-10 z-50">
+<div class="flex flex-col items-end gap-4">
+<button class="bg-primary text-white p-4 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/10 hover:bg-secondary transition-all">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-bold text-sm">Talk to Regional Expert</span>
+</button>
+<div class="glass-panel p-3 pr-6 rounded-full shadow-2xl flex items-center gap-4 group cursor-pointer transition-all hover:pr-8">
+<div class="h-12 w-12 rounded-full bg-primary flex items-center justify-center text-white overflow-hidden ring-4 ring-white shadow-lg">
+<span class="material-symbols-outlined">map</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">Contextual Data</p>
+<p class="text-sm font-bold text-primary">East Java, Indonesia</p>
+</div>
+</div>
+</div>
+</div>
+</body></html>
+
+<!-- Regional Intelligence Dossier -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>INVESTARA | Intelligence Layer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "outline": "#757682",
+              "surface-container-high": "#e6e8ea",
+              "primary-fixed-dim": "#b3c5ff",
+              "surface": "#f7f9fb",
+              "on-primary-fixed": "#00174a",
+              "surface-dim": "#d8dadc",
+              "surface-variant": "#e0e3e5",
+              "inverse-primary": "#b3c5ff",
+              "outline-variant": "#c5c6d2",
+              "on-background": "#191c1e",
+              "secondary-fixed": "#dce1ff",
+              "surface-container-low": "#f2f4f6",
+              "tertiary-container": "#002e2a",
+              "on-secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "secondary-container": "#8fa7fe",
+              "on-primary-container": "#758dd5",
+              "surface-container-highest": "#e0e3e5",
+              "on-tertiary-fixed": "#00201d",
+              "surface-bright": "#f7f9fb",
+              "on-tertiary-fixed-variant": "#005049",
+              "tertiary-fixed": "#57fae9",
+              "on-surface": "#191c1e",
+              "primary": "#00113a",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#00164e",
+              "background": "#f7f9fb",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed-variant": "#2a4386",
+              "on-surface-variant": "#444650",
+              "inverse-on-surface": "#eff1f3",
+              "on-error": "#ffffff",
+              "primary-fixed": "#dbe1ff",
+              "secondary": "#4059aa",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#2addcd",
+              "on-tertiary-container": "#00a194",
+              "on-secondary-container": "#1d3989",
+              "tertiary": "#001715",
+              "on-error-container": "#93000a",
+              "on-secondary-fixed-variant": "#264191",
+              "surface-tint": "#435b9f",
+              "primary-container": "#002366",
+              "surface-container": "#eceef0",
+              "secondary-fixed-dim": "#b6c4ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #00113a 0%, #002366 100%);
+        }
+        .text-gradient-teal {
+            background: linear-gradient(135deg, #4059aa 0%, #00a194 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none h-16 px-8 flex justify-between items-center w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tighter text-blue-900 dark:text-white font-headline">INVESTARA</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-manrope font-bold tracking-tight text-sm text-blue-900 dark:text-teal-400 border-b-2 border-teal-500 pb-1" href="#">Dashboard</a>
+<a class="font-manrope font-bold tracking-tight text-sm text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-slate-200 transition-colors" href="#">Marketplace</a>
+<a class="font-manrope font-bold tracking-tight text-sm text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-slate-200 transition-colors" href="#">Insights</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-500 p-2 hover:bg-slate-50 rounded-lg cursor-pointer transition-all active:scale-95">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</div>
+<span class="material-symbols-outlined text-slate-500 p-2 hover:bg-slate-50 rounded-lg cursor-pointer transition-all active:scale-95">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="User Profile Avatar" data-alt="Professional headshot of a male investment analyst in a suit with a neutral office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn7-GBZh5_WJZA17BthJGnfGZX0vCVEcrhpFNBcPywtz1K0LdxOrThOik5MBPMOrIhdZYmRQ9TFEP2vliQl9mYozvlgGnH5cCIX8A3DrMMGAatHoA3vKNzkn534RrQkRQ6q2XK5sLr_pN7md0FNCuwyXg6-MM8Q_3qvmd4Qf8WwZYpdAU1C9yzAzjg-IUdvd6Jz_nHFWH0fbvdskhz8ud5oXqe7NhF2aLaCl2UmzLzQ9yXeIzYYv9iHbuhJgCO5LetrQExcaqGUdw"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 border-r border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-2xl shadow-xl dark:shadow-none flex flex-col pt-20 pb-6">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 primary-gradient rounded-xl flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div>
+<h2 class="font-manrope font-extrabold text-blue-900 dark:text-white leading-tight">INVESTARA</h2>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-widest">Intelligence Layer</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 bg-slate-100 dark:bg-slate-900 text-blue-900 dark:text-teal-400 border-l-4 border-teal-500 px-4 py-3 rounded-r-xl font-bold font-inter text-sm hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>Overview
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>AI Recommendations
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">explore</span>Marketplace
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">handshake</span>Smart Match
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>Leakage Analyzer
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">location_city</span>Regional Profiles
+            </a>
+</nav>
+<div class="px-6 mt-4">
+<button class="w-full primary-gradient text-white py-3 rounded-xl font-bold text-sm shadow-lg shadow-primary/20 active:opacity-80 transition-opacity">
+                New Analysis
+            </button>
+</div>
+<div class="mt-auto px-3 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm" href="#">
+<span class="material-symbols-outlined">help</span>Support
+            </a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all font-inter text-sm" href="#">
+<span class="material-symbols-outlined">logout</span>Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 p-8 min-h-screen">
+<!-- Header Section -->
+<header class="mb-10 flex justify-between items-end">
+<div class="max-w-2xl">
+<h1 class="font-headline text-4xl font-extrabold tracking-tight text-primary mb-2">Regional Intelligence Dashboard</h1>
+<p class="text-on-surface-variant font-body">Real-time cross-analysis of regional market opportunities and AI-driven performance forecasting.</p>
+</div>
+<div class="flex gap-3">
+<div class="bg-surface-container-low px-4 py-2 rounded-xl flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="text-xs font-bold text-primary tracking-wide">AI AGENT ACTIVE</span>
+</div>
+</div>
+</header>
+<!-- KPI Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-full shadow-sm border border-outline-variant/5">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">dataset</span>
+<span class="text-xs font-bold text-on-tertiary-container bg-tertiary-fixed/20 px-2 py-1 rounded">+12%</span>
+</div>
+<h3 class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Total Opportunities</h3>
+<p class="font-headline text-3xl font-extrabold text-primary">245</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-full shadow-sm border border-outline-variant/5">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<span class="text-xs font-bold text-on-tertiary-container bg-tertiary-fixed/20 px-2 py-1 rounded">Target 15%</span>
+</div>
+<h3 class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Average ROI</h3>
+<p class="font-headline text-3xl font-extrabold text-primary">18.2%</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-full shadow-sm border border-outline-variant/5">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container-high px-2 py-1 rounded">Stable</span>
+</div>
+<h3 class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Risk Index</h3>
+<p class="font-headline text-3xl font-extrabold text-primary">Low-Med</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-full shadow-sm border border-outline-variant/5">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-xs font-bold text-on-tertiary-container bg-tertiary-fixed/20 px-2 py-1 rounded">Top 5%</span>
+</div>
+<h3 class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Growth Score</h3>
+<p class="font-headline text-3xl font-extrabold text-primary">84<span class="text-lg text-on-surface-variant/50 font-medium">/100</span></p>
+</div>
+</section>
+<!-- Main Content Area -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column: Map & Chart -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Regional Map Section -->
+<div class="bg-surface-container-lowest rounded-full p-8 shadow-sm relative overflow-hidden">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h2 class="font-headline text-xl font-bold text-primary">Investment Concentration</h2>
+<p class="text-sm text-on-surface-variant">Real-time geographic distribution of capital allocation</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-xs font-bold bg-primary text-white rounded-lg">Indonesia</button>
+<button class="px-3 py-1 text-xs font-bold text-on-surface-variant hover:bg-surface-container-high rounded-lg">Global</button>
+</div>
+</div>
+<!-- Map Placeholder Container -->
+<div class="h-[400px] w-full rounded-xl bg-surface-container-low relative flex items-center justify-center overflow-hidden border border-outline-variant/10">
+<img alt="Interactive Indonesia Map" class="w-full h-full object-cover opacity-60" data-alt="High-detail stylized satellite map of Indonesia islands with glowing teal hotspots over Java and Madura regions" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8SoeqBZ0gj027cc8PwmmhMQINqbx2A9kSf_Bs5-5be6wkUgqvbhParN06P3HdU-Cqj7h64oQeITIkfORrSL_Mb-Tkz6X6By-LOzooUhCjQJKn5_Wip0PW3-fEx5vHhnbppkxw0AiJD7vL3ijG9c4bqRFJgNTvqZQN0bxS8PSprL87iaKsjsFuQz5n16ggBiF_hidMjTkXV_f3z0r2qf9vz55YWDRN17dzm7R2FJb9wUfzzjZR4WKmvwQOG8XHeCzR17NuowVSOqA"/>
+<!-- Pulse Annotation: Madura -->
+<div class="absolute top-1/2 left-[60%] flex flex-col items-center">
+<div class="relative">
+<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-tertiary-fixed opacity-75"></span>
+<span class="relative inline-flex rounded-full h-4 w-4 bg-tertiary-fixed-dim shadow-lg"></span>
+</div>
+<div class="mt-2 glass-panel px-4 py-2 rounded-xl shadow-xl border border-white/50">
+<p class="text-[10px] font-bold text-primary uppercase tracking-tighter">Spotlight: Madura</p>
+<p class="text-xs font-extrabold text-on-tertiary-container">+24.5% Growth</p>
+</div>
+</div>
+<!-- Legend Overlay -->
+<div class="absolute bottom-6 right-6 glass-panel p-4 rounded-xl border border-white/50 space-y-2">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-primary"></span>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Core Hubs</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-tertiary-fixed"></span>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Growth Zones</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Investment Trend Graph -->
+<div class="bg-surface-container-lowest rounded-full p-8 shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="font-headline text-xl font-bold text-primary">5-Year Growth Trajectory</h2>
+<p class="text-sm text-on-surface-variant">Historical performance vs. AI projection model</p>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-1 relative px-4">
+<!-- Chart Grid Lines -->
+<div class="absolute inset-x-0 top-0 h-px bg-outline-variant/10"></div>
+<div class="absolute inset-x-0 top-1/4 h-px bg-outline-variant/10"></div>
+<div class="absolute inset-x-0 top-2/4 h-px bg-outline-variant/10"></div>
+<div class="absolute inset-x-0 top-3/4 h-px bg-outline-variant/10"></div>
+<!-- Bar Groups (Mocking a line chart trend with styled bars) -->
+<div class="flex-1 flex flex-col justify-end items-center group cursor-pointer h-full">
+<div class="w-3/4 bg-primary/20 rounded-t-lg transition-all h-[30%] group-hover:bg-primary"></div>
+<span class="mt-4 text-[10px] font-bold text-on-surface-variant">2020</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center group cursor-pointer h-full">
+<div class="w-3/4 bg-primary/20 rounded-t-lg transition-all h-[45%] group-hover:bg-primary"></div>
+<span class="mt-4 text-[10px] font-bold text-on-surface-variant">2021</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center group cursor-pointer h-full">
+<div class="w-3/4 bg-primary/20 rounded-t-lg transition-all h-[40%] group-hover:bg-primary"></div>
+<span class="mt-4 text-[10px] font-bold text-on-surface-variant">2022</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center group cursor-pointer h-full">
+<div class="w-3/4 bg-primary/30 rounded-t-lg transition-all h-[65%] group-hover:bg-primary"></div>
+<span class="mt-4 text-[10px] font-bold text-on-surface-variant">2023</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center group cursor-pointer h-full">
+<div class="w-3/4 bg-primary rounded-t-lg transition-all h-[85%]"></div>
+<span class="mt-4 text-[10px] font-bold text-on-surface-variant">2024</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center group cursor-pointer h-full relative">
+<div class="w-3/4 bg-tertiary-fixed rounded-t-lg transition-all h-[95%] shadow-[0_0_20px_rgba(87,250,233,0.4)]"></div>
+<div class="absolute -top-8 bg-inverse-surface text-inverse-on-surface text-[10px] font-bold px-2 py-1 rounded shadow-lg whitespace-nowrap">AI PROJECTION</div>
+<span class="mt-4 text-[10px] font-bold text-tertiary-fixed-dim">2025*</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: AI Recommendations -->
+<div class="col-span-12 lg:col-span-4">
+<div class="bg-surface-container-low rounded-full p-8 shadow-sm h-full flex flex-col border border-outline-variant/10">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-on-tertiary-container bg-tertiary-fixed/30 p-2 rounded-xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<div>
+<h2 class="font-headline text-xl font-bold text-primary">AI Strategy Panel</h2>
+<p class="text-xs text-on-surface-variant font-medium">Matching your risk profile: <span class="text-primary font-bold">MODERATE</span></p>
+</div>
+</div>
+<div class="space-y-4 flex-1">
+<!-- Recommendation Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/20 hover:shadow-lg transition-all duration-300 group">
+<div class="flex justify-between items-start mb-3">
+<span class="text-[10px] font-black uppercase text-secondary tracking-widest">Infrastucture</span>
+<div class="flex items-center gap-1 text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-xs font-extrabold">98 Match</span>
+</div>
+</div>
+<h4 class="font-headline font-bold text-primary mb-1">Surabaya Logistics Hub</h4>
+<p class="text-xs text-on-surface-variant mb-4 leading-relaxed">High-yield industrial zone with direct linkage to proposed Madura bridge expansion.</p>
+<div class="flex justify-between items-center">
+<p class="text-sm font-extrabold text-primary">Est. 22% ROI</p>
+<button class="text-[10px] font-bold text-secondary uppercase tracking-widest flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                    Details <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Recommendation Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/20 hover:shadow-lg transition-all duration-300 group">
+<div class="flex justify-between items-start mb-3">
+<span class="text-[10px] font-black uppercase text-secondary tracking-widest">Renewable Energy</span>
+<div class="flex items-center gap-1 text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-xs font-extrabold">92 Match</span>
+</div>
+</div>
+<h4 class="font-headline font-bold text-primary mb-1">East Java Wind Farm</h4>
+<p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Government backed green energy initiative with tax-exempt status for 5 years.</p>
+<div class="flex justify-between items-center">
+<p class="text-sm font-extrabold text-primary">Est. 15% ROI</p>
+<button class="text-[10px] font-bold text-secondary uppercase tracking-widest flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                    Details <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Recommendation Card 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/20 hover:shadow-lg transition-all duration-300 group">
+<div class="flex justify-between items-start mb-3">
+<span class="text-[10px] font-black uppercase text-secondary tracking-widest">Agriculture tech</span>
+<div class="flex items-center gap-1 text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-xs font-extrabold">87 Match</span>
+</div>
+</div>
+<h4 class="font-headline font-bold text-primary mb-1">Madura Salt Refining</h4>
+<p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Modernizing traditional extraction with high-demand industrial output tech.</p>
+<div class="flex justify-between items-center">
+<p class="text-sm font-extrabold text-primary">Est. 19% ROI</p>
+<button class="text-[10px] font-bold text-secondary uppercase tracking-widest flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                    Details <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<button class="mt-8 py-3 w-full border border-secondary/20 rounded-xl text-secondary font-bold text-xs uppercase tracking-widest hover:bg-secondary/5 transition-colors">
+                        Refresh AI Engine
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Active only on Dashboard/Overview) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="primary-gradient w-14 h-14 rounded-full flex items-center justify-center text-white shadow-2xl shadow-primary/40 active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'opsz' 48;">add</span>
+</button>
+</div>
+</body></html>
